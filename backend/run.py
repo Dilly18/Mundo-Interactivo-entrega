@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from backend.config import CARPETA_CORRIDAS, RAIZ, RUTA_PUEBLO, Config, cargar_config
 from backend.llm import ErrorFatal, LLMClient, crear_cliente
 from backend.logger import RegistroCorrida, leer_eventos
-from backend.simulation import Simulacion
+from backend.simulation import Simulacion, elegir_plantado
 from backend.world import Personaje, Pueblo, cargar_pueblo
 
 
@@ -52,9 +52,9 @@ async def ejecutar_corrida(
     return registro
 
 
-def estimar_llamadas(ticks: int, agentes: int, intercambios: int) -> int:
-    """Máximo de llamadas sin reintentos: decisiones más réplicas con todos en parejas."""
-    return ticks * (agentes + agentes // 2 * (2 * intercambios - 1))
+def estimar_llamadas(ticks: int, agentes: int, intercambios: int, con_rumor: bool = False) -> int:
+    """Máximo de llamadas sin reintentos: decisiones, réplicas con todos en parejas y un juicio por tick."""
+    return ticks * (agentes + agentes // 2 * (2 * intercambios - 1) + con_rumor)
 
 
 def impresor(pueblo: Pueblo, ver_pensamientos: bool):
@@ -69,15 +69,21 @@ def impresor(pueblo: Pueblo, ver_pensamientos: bool):
             print(f"\n===== {e.hora} =====")
         if e.tipo == "inicio":
             print("Inicio: " + ", ".join(f"{a.nombre} en {lugares[a.lugar]}" for a in e.agentes))
+        elif e.tipo == "rumor":
+            print(f"Rumor plantado en {personas[e.agente]}: «{e.texto}»")
         elif e.tipo == "decision" and ver_pensamientos:
             print(f"  ({personas[e.agente]} piensa: {e.pensamiento})")
         elif e.tipo == "conversacion":
-            marca = " [RUMOR]" if e.contiene_rumor else ""
+            marca = ""
+            if e.sobre_rumor:
+                marca = " [RUMOR" + (f", deformación {e.deformacion}/10" if e.deformacion is not None else "") + "]"
+            elif e.contiene_rumor:
+                marca = " [otro chisme]"
             print(f"  {lugares[e.lugar]} | {personas[e.emisor]} -> {personas[e.receptor]}: {e.texto}{marca}")
         elif e.tipo == "movimiento":
             print(f"  * {personas[e.agente]}: {lugares[e.origen]} -> {lugares[e.destino]}")
         elif e.tipo == "error":
-            print(f"  ! Error de {personas[e.agente]}: {e.detalle}")
+            print(f"  ! Error de {personas.get(e.agente, e.agente)}: {e.detalle}")
         elif e.tipo == "fin":
             print(f"\nFin: {e.estado}")
 
@@ -92,6 +98,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--intercambios", type=int, choices=[1, 2, 3])
     parser.add_argument("--max-llamadas", type=int)
     parser.add_argument("--pensamientos", action="store_true", help="muestra lo que piensa cada agente")
+    parser.add_argument("--rumor", help="texto libre de hasta 200 caracteres; por defecto el rumor de prueba")
+    parser.add_argument("--plantar", help="id del agente que oye el rumor; por defecto lo elige la semilla")
+    parser.add_argument("--sin-rumor", action="store_true", help="día de control, sin rumor plantado")
     parser.add_argument("--salida", type=Path, default=CARPETA_CORRIDAS)
     args = parser.parse_args(argv)
 
@@ -99,12 +108,17 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     load_dotenv(RAIZ / ".env")
     try:
+        pueblo = cargar_pueblo(RUTA_PUEBLO)
+        if args.sin_rumor and (args.rumor or args.plantar):
+            raise ValueError("--sin-rumor no se combina con --rumor ni --plantar")
         config = cargar_config(
             proveedor=args.provider, semilla=args.semilla, max_intercambios=args.intercambios,
-            max_llamadas=args.max_llamadas,
+            max_llamadas=args.max_llamadas, plantar=args.plantar,
+            rumor=None if args.sin_rumor else (args.rumor or pueblo.rumor_prueba).strip(),
         )
-        pueblo = cargar_pueblo(RUTA_PUEBLO)
         personajes = pueblo.elegir_personajes(args.agentes)
+        if config.rumor:
+            elegir_plantado(config, [p.id for p in personajes])
         llm = crear_cliente(config)
     except ValueError as error:
         print(f"Error de configuración: {error}", file=sys.stderr)
@@ -112,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if config.proveedor != "mock":
         maximo = estimar_llamadas(
-            pueblo.hora_fin - pueblo.hora_inicio, len(personajes), config.max_intercambios
+            pueblo.hora_fin - pueblo.hora_inicio, len(personajes), config.max_intercambios, bool(config.rumor)
         )
         ritmo = f"; a {config.rpm} por minuto, hasta {maximo / config.rpm:.0f} min" if config.rpm else ""
         print(f"{config.proveedor} ({config.modelo}): hasta {maximo} llamadas{ritmo}. Tope: {config.max_llamadas}.")

@@ -90,6 +90,37 @@ class Respuesta(_ConRumor):
     terminar: bool = False
 
 
+class Clasificacion(BaseModel):
+    """Juicio sobre un mensaje: si trata del rumor plantado y cuánto lo cambió."""
+
+    n: int
+    sobre_rumor: bool
+    deformacion: int | None = Field(ge=0, le=10)
+    cambios: str | None = Field(max_length=300)
+
+    @model_validator(mode="after")
+    def _coherente(self):
+        if not self.sobre_rumor:
+            self.deformacion = self.cambios = None
+        elif self.deformacion is None:
+            self.cambios = None
+        return self
+
+
+class Juicio(BaseModel):
+    """Clasificación de todos los mensajes de un tick, en el orden pedido."""
+
+    mensajes: list[Clasificacion]
+
+    @model_validator(mode="after")
+    def _completo(self, info: ValidationInfo):
+        total = (info.context or {}).get("total")
+        if total is not None and sorted(m.n for m in self.mensajes) != list(range(1, total + 1)):
+            raise ValueError(f"se esperaba exactamente una clasificación por mensaje, del 1 al {total}")
+        self.mensajes.sort(key=lambda m: m.n)
+        return self
+
+
 class _Evento(BaseModel):
     model_config = ConfigDict(extra="forbid")
     tick: int = Field(ge=0)
@@ -111,6 +142,14 @@ class EventoInicio(_Evento):
     agentes: list[AgenteInicial]
 
 
+class EventoRumor(_Evento):
+    """Quien presenta planta el rumor en un agente antes de empezar el día."""
+
+    tipo: Literal["rumor"] = "rumor"
+    agente: str
+    texto: str = Field(min_length=1, max_length=200)
+
+
 class EventoDecision(_Evento):
     tipo: Literal["decision"] = "decision"
     agente: str
@@ -130,7 +169,11 @@ class EventoMovimiento(_Evento):
 
 
 class EventoConversacion(_Evento):
-    """Un mensaje efectivamente dicho y escuchado."""
+    """Un mensaje efectivamente dicho y escuchado.
+
+    `contiene_rumor` lo marca el propio agente (cualquier chisme). `sobre_rumor` lo decide el juez:
+    true si trata del rumor plantado; None si no hay rumor plantado o el juez no respondió.
+    """
 
     tipo: Literal["conversacion"] = "conversacion"
     lugar: str
@@ -141,11 +184,16 @@ class EventoConversacion(_Evento):
     texto: str = Field(min_length=1)
     contiene_rumor: bool
     version_rumor: str | None
+    sobre_rumor: bool | None = None
+    deformacion: int | None = Field(None, ge=0, le=10)
+    cambios: str | None = None
 
     @model_validator(mode="after")
     def _rumor_coherente(self):
         if self.contiene_rumor != bool(self.version_rumor):
             raise ValueError("version_rumor debe existir si y solo si contiene_rumor es true")
+        if not self.sobre_rumor and self.deformacion is not None:
+            raise ValueError("deformacion solo aplica a mensajes sobre el rumor")
         return self
 
 
@@ -161,7 +209,8 @@ class EventoFin(_Evento):
 
 
 Evento = Annotated[
-    EventoInicio | EventoDecision | EventoMovimiento | EventoConversacion | EventoError | EventoFin,
+    EventoInicio | EventoRumor | EventoDecision | EventoMovimiento | EventoConversacion | EventoError
+    | EventoFin,
     Field(discriminator="tipo"),
 ]
 ADAPTADOR_EVENTO = TypeAdapter(Evento)

@@ -6,8 +6,9 @@ Proyecto final de *Introducción a Datos* (Ing. en Datos e Inteligencia Artifici
 
 ## Estado
 - **Fase 1 lista:** un día del pueblo corre por consola con un LLM falso (`mock`), sin internet ni API key.
-- **Fase 2 en curso:** `GeminiClient` probado sin red; falta la primera corrida real.
-- Todavía no hay rumor, interfaz web ni análisis.
+- **Fase 2 lista:** días completos con Gemini y 8 agentes; repetir una corrida sale de caché sin gastar cuota.
+- **Fase 3 en curso:** rumor plantado, juez que clasifica y mide la deformación, grafo y tablas de propagación.
+- Todavía no hay interfaz web.
 
 ## Qué se mide (parte de datos)
 - Grafo de propagación del rumor (quién se lo contó a quién y en qué turno)
@@ -32,6 +33,14 @@ En macOS o Linux: `python3 -m venv .venv` y `.venv/bin/python` en los comandos.
 # Los 8 agentes, o una selección
 .\.venv\Scripts\python.exe -m backend.run --provider mock
 .\.venv\Scripts\python.exe -m backend.run --provider mock --agentes rosa,beto,tomas --semilla 7
+
+# Plantar un rumor propio (texto libre) en un agente; sin --plantar, decide la semilla
+.\.venv\Scripts\python.exe -m backend.run --provider mock --rumor "Dicen que van a cerrar la escuela" --plantar tomas
+# Día de control sin rumor
+.\.venv\Scripts\python.exe -m backend.run --provider mock --sin-rumor
+
+# Analizar el rumor de la corrida más reciente: tablas CSV y grafo PNG en su carpeta
+.\.venv\Scripts\python.exe -m analysis.rumor
 
 # Pruebas (no usan internet ni tu key)
 .\.venv\Scripts\python.exe -m pytest

@@ -5,7 +5,8 @@ import json
 import random
 
 from backend.llm.base import LLMClient
-from backend.schemas import Decision, Respuesta
+from backend.memory import palabras_clave
+from backend.schemas import Decision, Juicio, Respuesta
 
 APERTURAS = [
     "Hola, {nombre}. ¿Cómo va el día?",
@@ -37,13 +38,39 @@ class MockClient(LLMClient):
         elif esquema is Respuesta:
             nombre = contexto["interlocutor"]
             datos = {"mensaje": azar.choice(REPLICAS).format(nombre=nombre), "terminar": azar.random() < 0.35}
+        elif esquema is Juicio:
+            datos = {"mensajes": [
+                self._juzgar(contexto["rumor"], texto, n) for n, texto in enumerate(contexto["mensajes"], start=1)
+            ]}
         else:
             raise NotImplementedError(f"MockClient no sabe responder {esquema.__name__}")
         return json.dumps(datos, ensure_ascii=False)
 
     @staticmethod
+    def _juzgar(rumor: str, texto: str, n: int) -> dict:
+        """Juez falso: trata del rumor si comparte la mayoría de sus palabras clave."""
+        claves = palabras_clave(rumor)
+        comunes = len(claves & palabras_clave(texto)) / max(len(claves), 1)
+        if comunes < 0.5:
+            return {"n": n, "sobre_rumor": False, "deformacion": None, "cambios": None}
+        deformacion = 0 if rumor in texto else round(10 * (1 - comunes))
+        return {"n": n, "sobre_rumor": True, "deformacion": deformacion, "cambios": None}
+
+    @staticmethod
     def _decidir(azar: random.Random, contexto: dict) -> dict:
         presentes = contexto["presentes"]
+        rumor = contexto.get("rumor")
+        # Solo con rumor se hace este sorteo extra, para no alterar las corridas sin rumor.
+        if presentes and rumor and azar.random() < contexto["gusto_chisme"] / 10:
+            otro = azar.choice(sorted(presentes))
+            return {
+                "accion": "hablar",
+                "hablar_con": otro,
+                "mensaje": f"{presentes[otro]}, no le digas a nadie, pero {rumor}",
+                "contiene_rumor": True,
+                "version_rumor": rumor,
+                "pensamiento": "Tengo que contar lo que oí.",
+            }
         if presentes and azar.random() < 0.35 + contexto["gusto_chisme"] / 20:
             otro = azar.choice(sorted(presentes))
             return {

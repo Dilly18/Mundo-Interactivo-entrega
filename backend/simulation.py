@@ -6,15 +6,25 @@ from collections.abc import Callable
 
 from backend.agent import Agente
 from backend.config import Config
-from backend.conversation import Turno, conversar
+from backend.conversation import IMPORTANCIA_RUMOR, Turno, conversar
 from backend.llm import CorteDeCorrida, ErrorLLM, LLMClient, SinRespuesta
+from backend.rumor import Rastreador
 from backend.schemas import (
     AgenteInicial, Decision, EventoConversacion, EventoDecision, EventoError, EventoFin,
-    EventoInicio, EventoMovimiento,
+    EventoInicio, EventoMovimiento, EventoRumor,
 )
 from backend.world import Personaje, Pueblo
 
 IMPORTANCIA_LLEGADA = 2
+
+
+def elegir_plantado(config: Config, ids: list[str]) -> str:
+    """Agente que recibe el rumor: el pedido o uno elegido por la semilla."""
+    if config.plantar:
+        if config.plantar not in ids:
+            raise ValueError(f"no se puede plantar el rumor en '{config.plantar}'; agentes: {', '.join(ids)}")
+        return config.plantar
+    return random.Random(f"{config.semilla}-plantar").choice(sorted(ids))
 
 
 class Simulacion:
@@ -34,6 +44,8 @@ class Simulacion:
         self.nombres = {a.id: a.nombre for a in self.agentes.values()}
         self.destinos = {l.id: l.nombre for l in pueblo.lugares}
         self.total_ticks = pueblo.hora_fin - pueblo.hora_inicio
+        self.plantado = elegir_plantado(config, list(self.agentes)) if config.rumor else None
+        self.rastreador = Rastreador(config.rumor, self.plantado) if config.rumor else None
 
     def _hora(self, tick: int) -> str:
         return f"{self.pueblo.hora_inicio + tick:02d}:00"
@@ -46,6 +58,12 @@ class Simulacion:
             lugares=self.pueblo.lugares,
             agentes=[AgenteInicial(id=a.id, nombre=a.nombre, lugar=a.lugar) for a in self.agentes.values()],
         ))
+        if self.rastreador:
+            self.emitir(EventoRumor(tick=0, hora=self._hora(0), agente=self.plantado, texto=self.config.rumor))
+            # Le llega como algo que oyó; el pueblo no simula el suceso.
+            self.agentes[self.plantado].memoria.agregar(
+                0, f"[antes de las {self._hora(0)}] Oí decir: «{self.config.rumor}»", IMPORTANCIA_RUMOR
+            )
         estado = "completada"
         for tick in range(self.total_ticks):
             try:
@@ -81,6 +99,8 @@ class Simulacion:
                     "destinos": self.destinos,
                     "rutina": rutina,
                     "gusto_chisme": agente.personaje.gusto_chisme,
+                    # Solo lo usa MockClient para poder repetir el rumor sin internet.
+                    "rumor": self.rastreador.version_oida.get(agente.id) if self.rastreador else None,
                 },
             ))
         resultados = await asyncio.gather(*peticiones, return_exceptions=True)
@@ -140,16 +160,21 @@ class Simulacion:
             ),
             return_exceptions=True,
         )
-        corte = None
+        corte = next((r for r in resultados if isinstance(r, CorteDeCorrida)), None)
+        if self.rastreador and not corte:
+            try:
+                registros = await self.rastreador.clasificar(self.llm, registros, self.nombres)
+            except CorteDeCorrida as error:
+                corte = error  # lo ya dicho se registra sin etiqueta antes de cortar
+            except ErrorLLM as error:
+                self.emitir(EventoError(tick=tick, hora=hora, agente="juez", detalle=str(error)))
         for numero, ((a, b), turnos, resultado) in enumerate(zip(parejas, registros, resultados), start=1):
             for indice, turno in enumerate(turnos, start=1):
                 self.emitir(EventoConversacion(
                     tick=tick, hora=hora, lugar=a.lugar, conversacion_id=f"t{tick:02d}-c{numero}",
                     turno=indice, **vars(turno),
                 ))
-            if isinstance(resultado, CorteDeCorrida):
-                corte = resultado
-            elif isinstance(resultado, ErrorLLM):
+            if isinstance(resultado, ErrorLLM):
                 # Le tocaba hablar a quien no dijo el último turno anotado.
                 fallo = a.id if turnos[-1].emisor == b.id else b.id
                 self.emitir(EventoError(tick=tick, hora=hora, agente=fallo, detalle=str(resultado)))
