@@ -26,8 +26,32 @@ class ErrorTransitorio(Exception):
         self.esperar = esperar
 
 
-class TopeAlcanzado(Exception):
+class ErrorFatal(Exception):
+    """La API rechaza la petición (key, modelo, permisos): reintentar no sirve."""
+
+
+class CorteDeCorrida(Exception):
+    """La corrida debe terminar antes de tiempo, guardando lo hecho."""
+
+    estado: str
+
+
+class TopeAlcanzado(CorteDeCorrida):
     """Se llegó al máximo de llamadas a la API de la corrida."""
+
+    estado = "tope_alcanzado"
+
+
+class CuotaAgotada(CorteDeCorrida):
+    """El proveedor ya no acepta más llamadas hoy."""
+
+    estado = "cuota_agotada"
+
+
+class SinRespuesta(CorteDeCorrida):
+    """Ningún agente obtuvo respuesta en un tick: seguir solo gastaría cuota."""
+
+    estado = "sin_respuesta"
 
 
 class LimitadorTasa:
@@ -63,7 +87,7 @@ class LLMClient(ABC):
         self,
         modelo: str,
         semilla: int = 42,
-        temperatura: float = 0.8,
+        temperatura: float | None = None,
         carpeta_cache: Path | None = None,
         rpm: int = 0,
         concurrencia: int = 4,
@@ -88,6 +112,9 @@ class LLMClient(ABC):
         self.aciertos_cache = 0
         self.respuestas_invalidas = 0
         self.errores_transitorios = 0
+        self.tokens_entrada = 0
+        self.tokens_salida = 0
+        self._bloqueo: Exception | None = None  # fallo que afecta a todas las llamadas siguientes
 
     @abstractmethod
     async def _llamar(self, sistema: str, prompt: str, esquema: type[BaseModel], contexto: dict) -> str:
@@ -122,6 +149,8 @@ class LLMClient(ABC):
     async def _llamar_con_limites(self, sistema, prompt, esquema, contexto) -> str:
         for intento in range(self.max_reintentos + 1):
             async with self._semaforo:
+                if self._bloqueo:
+                    raise self._bloqueo
                 if self.llamadas >= self.max_llamadas:
                     raise TopeAlcanzado(f"se alcanzó el tope de {self.max_llamadas} llamadas")
                 self.llamadas += 1  # los intentos fallidos también gastan cuota
@@ -133,6 +162,9 @@ class LLMClient(ABC):
                 except (ErrorTransitorio, TimeoutError) as error:
                     self.errores_transitorios += 1
                     fallo = error
+                except (CuotaAgotada, ErrorFatal) as error:
+                    self._bloqueo = error
+                    raise
             if intento < self.max_reintentos:
                 sugerida = getattr(fallo, "esperar", None)
                 await self._dormir(sugerida or self.espera_base * 2**intento)

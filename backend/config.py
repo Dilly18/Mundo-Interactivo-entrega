@@ -30,7 +30,7 @@ class Config(BaseModel):
     proveedor: Literal["mock", "gemini", "anthropic"] = "mock"
     modelo: str = ""
     semilla: int = 42
-    temperatura: float = Field(0.8, ge=0, le=2)
+    temperatura: float | None = Field(None, ge=0, le=2)  # None = la del proveedor (recomendada en Gemini 3)
     rpm: int = Field(10, ge=0)  # 0 = sin límite
     concurrencia: int = Field(4, ge=1)
     max_llamadas: int = Field(450, ge=1)

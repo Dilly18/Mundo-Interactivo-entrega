@@ -2,7 +2,9 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationInfo, model_validator
+from pydantic import (
+    BaseModel, BeforeValidator, ConfigDict, Field, TypeAdapter, ValidationInfo, model_validator,
+)
 
 from backend.world import Lugar
 
@@ -19,11 +21,16 @@ def _resolver(valor: str, opciones: dict[str, str], campo: str) -> str:
     raise ValueError(f"{campo} '{valor}' no es válido; opciones: {permitidos}")
 
 
-class _ConRumor(BaseModel):
-    """Campos con los que el agente declara si su mensaje lleva un rumor."""
+VersionRumor = Annotated[str | None, Field(max_length=300)]
+# Un pensamiento largo no afecta a la simulación: se recorta en vez de gastar un reintento.
+Pensamiento = Annotated[str, BeforeValidator(lambda v: v[:500] if isinstance(v, str) else v)]
 
-    contiene_rumor: bool = False
-    version_rumor: str | None = Field(None, max_length=300)
+
+class _ConRumor(BaseModel):
+    """Coherencia de `contiene_rumor` y `version_rumor`.
+
+    Cada subclase declara los campos: su orden es el orden en que el modelo los genera.
+    """
 
     @model_validator(mode="after")
     def _rumor_coherente(self):
@@ -37,11 +44,13 @@ class _ConRumor(BaseModel):
 class Decision(_ConRumor):
     """Lo que un agente decide hacer en un tick."""
 
+    pensamiento: Pensamiento  # primero: razona antes de elegir
     accion: Accion
     destino: str | None = None
     hablar_con: str | None = None
     mensaje: str | None = Field(None, max_length=500)
-    pensamiento: str = Field(max_length=500)
+    contiene_rumor: bool = False
+    version_rumor: VersionRumor = None
 
     @model_validator(mode="before")
     @classmethod
@@ -76,6 +85,8 @@ class Respuesta(_ConRumor):
     """Réplica de un agente dentro de una conversación."""
 
     mensaje: str = Field(min_length=1, max_length=500)
+    contiene_rumor: bool = False
+    version_rumor: VersionRumor = None
     terminar: bool = False
 
 
@@ -146,7 +157,7 @@ class EventoError(_Evento):
 
 class EventoFin(_Evento):
     tipo: Literal["fin"] = "fin"
-    estado: Literal["completada", "tope_alcanzado"]
+    estado: Literal["completada", "tope_alcanzado", "cuota_agotada", "sin_respuesta"]
 
 
 Evento = Annotated[

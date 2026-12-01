@@ -10,7 +10,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from backend.config import CARPETA_CORRIDAS, RAIZ, RUTA_PUEBLO, Config, cargar_config
-from backend.llm import LLMClient, crear_cliente
+from backend.llm import ErrorFatal, LLMClient, crear_cliente
 from backend.logger import RegistroCorrida, leer_eventos
 from backend.simulation import Simulacion
 from backend.world import Personaje, Pueblo, cargar_pueblo
@@ -45,9 +45,16 @@ async def ejecutar_corrida(
             "aciertos_cache": llm.aciertos_cache,
             "respuestas_invalidas": llm.respuestas_invalidas,
             "errores_transitorios": llm.errores_transitorios,
+            "tokens_entrada": llm.tokens_entrada,
+            "tokens_salida": llm.tokens_salida,
             "duracion_segundos": round(time.monotonic() - inicio, 2),
         })
     return registro
+
+
+def estimar_llamadas(ticks: int, agentes: int, intercambios: int) -> int:
+    """Máximo de llamadas sin reintentos: decisiones más réplicas con todos en parejas."""
+    return ticks * (agentes + agentes // 2 * (2 * intercambios - 1))
 
 
 def impresor(pueblo: Pueblo, ver_pensamientos: bool):
@@ -103,15 +110,39 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error de configuración: {error}", file=sys.stderr)
         return 2
 
-    registro = asyncio.run(ejecutar_corrida(
-        config, pueblo, personajes, args.salida, impresor(pueblo, args.pensamientos), llm
-    ))
+    if config.proveedor != "mock":
+        maximo = estimar_llamadas(
+            pueblo.hora_fin - pueblo.hora_inicio, len(personajes), config.max_intercambios
+        )
+        ritmo = f"; a {config.rpm} por minuto, hasta {maximo / config.rpm:.0f} min" if config.rpm else ""
+        print(f"{config.proveedor} ({config.modelo}): hasta {maximo} llamadas{ritmo}. Tope: {config.max_llamadas}.")
+        if maximo > config.max_llamadas:
+            print("Aviso: el tope puede cortar la corrida antes de terminar el día.")
+
+    try:
+        registro = asyncio.run(ejecutar_corrida(
+            config, pueblo, personajes, args.salida, impresor(pueblo, args.pensamientos), llm
+        ))
+    except ErrorFatal as error:
+        print(f"\nLa API rechazó la petición: {error}\nRevisa tu key y el modelo (docs/tutorial_gemini.md).",
+              file=sys.stderr)
+        return 3
+    except KeyboardInterrupt:
+        print("\nCorrida interrumpida; lo registrado quedó en disco.", file=sys.stderr)
+        return 130
+
     eventos = leer_eventos(registro.ruta_eventos)
     conteo = Counter(e.tipo for e in eventos)
+    completada = eventos[-1].tipo == "fin" and eventos[-1].estado == "completada"
     print(f"\nCorrida guardada en: {registro.carpeta}")
     print(f"events.jsonl válido: {len(eventos)} eventos ({', '.join(f'{k}={v}' for k, v in sorted(conteo.items()))})")
     print(f"Llamadas al LLM: {llm.llamadas} | aciertos de caché: {llm.aciertos_cache}")
-    return 0 if eventos[-1].tipo == "fin" and not conteo["error"] else 1
+    if config.proveedor != "mock":
+        print(f"Tokens: {llm.tokens_entrada} de entrada, {llm.tokens_salida} de salida | "
+              f"respuestas inválidas: {llm.respuestas_invalidas} | errores transitorios: {llm.errores_transitorios}")
+        if not completada:
+            print("Para continuar, repite el mismo comando: lo ya respondido sale de la caché sin gastar cuota.")
+    return 0 if completada and not conteo["error"] else 1
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ from collections.abc import Callable
 from backend.agent import Agente
 from backend.config import Config
 from backend.conversation import Turno, conversar
-from backend.llm import ErrorLLM, LLMClient, TopeAlcanzado
+from backend.llm import CorteDeCorrida, ErrorLLM, LLMClient, SinRespuesta
 from backend.schemas import (
     AgenteInicial, Decision, EventoConversacion, EventoDecision, EventoError, EventoFin,
     EventoInicio, EventoMovimiento,
@@ -50,8 +50,8 @@ class Simulacion:
         for tick in range(self.total_ticks):
             try:
                 await self.paso(tick)
-            except TopeAlcanzado:
-                estado = "tope_alcanzado"
+            except CorteDeCorrida as corte:
+                estado = corte.estado
                 break
         self.emitir(EventoFin(tick=tick, hora=self._hora(tick), estado=estado))
         return estado
@@ -86,12 +86,14 @@ class Simulacion:
         resultados = await asyncio.gather(*peticiones, return_exceptions=True)
 
         decisiones = {}
-        tope = None
+        corte = None
+        fallos = 0
         for agente, resultado in zip(self.agentes.values(), resultados):
-            if isinstance(resultado, TopeAlcanzado):
-                tope = resultado
+            if isinstance(resultado, CorteDeCorrida):
+                corte = resultado
                 continue
             if isinstance(resultado, ErrorLLM):
+                fallos += 1
                 self.emitir(EventoError(tick=tick, hora=hora, agente=agente.id, detalle=str(resultado)))
                 resultado = Decision(accion="esperar", pensamiento="(sin respuesta)")
             elif isinstance(resultado, BaseException):
@@ -101,8 +103,10 @@ class Simulacion:
                 tick=tick, hora=hora, agente=agente.id, lugar=agente.lugar,
                 **resultado.model_dump(include={"accion", "destino", "hablar_con", "mensaje", "pensamiento"}),
             ))
-        if tope:
-            raise tope
+        if corte:
+            raise corte
+        if fallos == len(self.agentes):
+            raise SinRespuesta("ningún agente obtuvo respuesta")
         return decisiones
 
     def _formar_parejas(self, tick: int, decisiones: dict[str, Decision]) -> list[tuple[Agente, Agente]]:
@@ -136,23 +140,23 @@ class Simulacion:
             ),
             return_exceptions=True,
         )
-        tope = None
+        corte = None
         for numero, ((a, b), turnos, resultado) in enumerate(zip(parejas, registros, resultados), start=1):
             for indice, turno in enumerate(turnos, start=1):
                 self.emitir(EventoConversacion(
                     tick=tick, hora=hora, lugar=a.lugar, conversacion_id=f"t{tick:02d}-c{numero}",
                     turno=indice, **vars(turno),
                 ))
-            if isinstance(resultado, TopeAlcanzado):
-                tope = resultado
+            if isinstance(resultado, CorteDeCorrida):
+                corte = resultado
             elif isinstance(resultado, ErrorLLM):
                 # Le tocaba hablar a quien no dijo el último turno anotado.
                 fallo = a.id if turnos[-1].emisor == b.id else b.id
                 self.emitir(EventoError(tick=tick, hora=hora, agente=fallo, detalle=str(resultado)))
             elif isinstance(resultado, BaseException):
                 raise resultado
-        if tope:
-            raise tope
+        if corte:
+            raise corte
 
     def _mover(self, tick: int, hora: str, decisiones: dict[str, Decision]) -> None:
         llegaron = []

@@ -1,7 +1,7 @@
 pydantic>=2.7
 python-dotenv
 pytest
-google-genai
+google-genai>=3.6
 anthropic
 fastapi
 uvicorn[standard]

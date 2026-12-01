@@ -92,5 +92,20 @@ def test_comando_de_consola(tmp_path, capsys):
 
 
 def test_comando_rechaza_proveedor_no_implementado(tmp_path, capsys):
-    assert main(["--provider", "gemini", "--salida", str(tmp_path)]) == 2
+    assert main(["--provider", "anthropic", "--salida", str(tmp_path)]) == 2
     assert "todavía no está implementado" in capsys.readouterr().err
+
+
+def test_gemini_sin_key_explica_que_falta(tmp_path, capsys):
+    assert main(["--provider", "gemini", "--salida", str(tmp_path)]) == 2
+    assert "GEMINI_API_KEY" in capsys.readouterr().err
+
+
+def test_si_nadie_responde_la_corrida_se_corta(pueblo, tmp_path):
+    class Caido(MockClient):
+        async def _llamar(self, *argumentos):
+            raise ErrorLLM("sin conexión")
+
+    _, eventos, ajustes = correr(pueblo, tmp_path, llm=Caido())
+    assert eventos[-1].estado == ajustes["estado"] == "sin_respuesta"
+    assert ajustes["estadisticas"]["llamadas"] == 3
