@@ -1,5 +1,7 @@
 # Secretos: NUNCA subir
 .env
+.env.*
+!.env.example
 *.key
 
 # Python
@@ -16,5 +18,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# Corridas pesadas (las finales se suben a mano si hace falta)
+# Corridas y caché (las corridas finales se agregan a mano con: git add -f)
 data/tmp/
+data/runs/
+data/cache/
+.pytest_cache/

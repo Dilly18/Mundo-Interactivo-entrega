@@ -1,4 +1,6 @@
+pydantic>=2.7
 python-dotenv
+pytest
 google-genai
 anthropic
 fastapi
