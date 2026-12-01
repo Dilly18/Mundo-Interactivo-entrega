@@ -161,7 +161,8 @@ def dibujar(a: dict, ruta: Path) -> None:
     )
     etiquetas = {n: nombres[n] + (f"\n{llegada[n][1]}" if n in llegada else "") for n in grafo.nodes}
     for nodo, (x, y) in posiciones.items():
-        eje.text(x, y - 0.2, etiquetas[nodo], ha="center", va="top", fontsize=9, color=TEXTO)
+        # Afuera del círculo, para que las flechas (que van por dentro) no tapen el nombre.
+        eje.text(1.32 * x, 1.32 * y, etiquetas[nodo], ha="center", va="center", fontsize=9, color=TEXTO)
     leyenda = [
         plt.Line2D([], [], marker="o", ls="", markersize=11, markerfacecolor=c, markeredgecolor="#ffffff", label=t)
         for c, t in [(COLOR_PLANTADO, "Recibió el rumor plantado"), (COLOR_EXPUESTO, "Lo oyó de alguien"),
@@ -170,7 +171,7 @@ def dibujar(a: dict, ruta: Path) -> None:
     eje.legend(handles=leyenda, loc="upper left", bbox_to_anchor=(0, 1.08), ncol=3, frameon=False, fontsize=9)
     eje.set_title("¿Quién le contó el rumor a quién?", loc="left", fontsize=13, color=TEXTO, pad=34)
     eje.text(0, -0.04, "Flecha: de quien cuenta a quien escucha; más gruesa = más mensajes. "
-             "Debajo de cada nombre, la hora en que se enteró.", transform=eje.transAxes, fontsize=8,
+             "Junto a cada nombre, la hora en que se enteró.", transform=eje.transAxes, fontsize=8,
              color=TEXTO_SECUNDARIO)
     eje.margins(0.18)
     eje.set_axis_off()
@@ -209,7 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"No se pudo analizar {carpeta}: {error}", file=sys.stderr)
         return 2
     print(f"Corrida: {carpeta.name}\n{resumen(analisis)}\n")
-    print(analisis["propagacion"].to_string(index=False, na_rep="-", float_format="%.1f"))
+    tabla = analisis["propagacion"].round(1).astype(object)
+    print(tabla.where(tabla.notna(), "-").to_string(index=False))
     print("\nArchivos:\n" + "\n".join(f"  {r}" for r in guardar(analisis, carpeta)))
     return 0
 

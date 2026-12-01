@@ -22,11 +22,12 @@ def prompt_juez(rumor: str, mensajes: list[str]) -> str:
         '{"mensajes": [{"n": número del mensaje, "sobre_rumor": ..., "deformacion": ..., "cambios": ...}]}, '
         "uno por mensaje:\n"
         "- sobre_rumor: true si el mensaje cuenta, repite, comenta, pregunta por, confirma o desmiente "
-        "el asunto del rumor original, aunque lo cambie o lo exagere; false si trata de otra cosa, "
-        "incluidos otros chismes.\n"
-        "- deformacion: solo si sobre_rumor es true y el mensaje cuenta el contenido del rumor: "
-        "0 si conserva los hechos del original, 10 si casi no se reconoce. null si solo pregunta o "
-        "comenta sin contarlo, o si sobre_rumor es false.\n"
+        "el asunto central del rumor original, aunque lo cambie o lo exagere; false si trata de otra "
+        "cosa, incluidos otros chismes. Si el rumor se mezcló con otra historia, un mensaje que solo "
+        "habla de la otra historia, sin mencionar ni aludir al asunto central del original, es false.\n"
+        "- deformacion: solo si sobre_rumor es true y el mensaje narra el contenido del rumor: "
+        "0 si conserva los hechos del original, 10 si casi no se reconoce. null si el mensaje solo "
+        "pregunta, niega, duda o reacciona sin narrarlo, o si sobre_rumor es false.\n"
         "- cambios: si deformacion no es null, qué agregó, quitó o cambió respecto del original, "
         "en pocas palabras; si no, null."
     )
