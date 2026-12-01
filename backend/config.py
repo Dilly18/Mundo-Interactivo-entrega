@@ -36,6 +36,8 @@ class Config(BaseModel):
     max_llamadas: int = Field(450, ge=1)
     max_reintentos: int = Field(3, ge=0)
     max_intercambios: int = Field(3, ge=1, le=3)
+    rumor: str | None = Field(None, min_length=1, max_length=200)  # None = día sin rumor (control)
+    plantar: str | None = None  # id del agente; None = lo elige la semilla
 
     @model_validator(mode="after")
     def _ajustar_al_proveedor(self):

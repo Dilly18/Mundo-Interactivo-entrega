@@ -18,6 +18,10 @@ class Turno:
     texto: str
     contiene_rumor: bool
     version_rumor: str | None
+    # Las llena el juez del rumor plantado (backend/rumor.py) al terminar el tick.
+    sobre_rumor: bool | None = None
+    deformacion: int | None = None
+    cambios: str | None = None
 
 
 async def conversar(
