@@ -18,10 +18,11 @@
       "id": "rosa",
       "nombre": "Doña Rosa",
       "oficio": "panadera",
-      "personalidad": "Cálida y chismosa. Conoce a todos y pregunta por su familia. Cuenta las noticias como confidencia ('no le digas a nadie, pero...'), mientras ofrece pan.",
+      "personalidad": "Cálida y chismosa. Conoce a todos y pregunta por su familia. Le gusta contar las noticias como confidencia ('no le digas a nadie, pero...') mientras ofrece pan.",
       "meta": "Enterarse de todo antes que nadie y que en el pueblo nadie sufra a solas.",
       "credulidad": 6,
       "gusto_chisme": 9,
+      "distorsion": 5,
       "relaciones": {
         "chuy": "Compadre de muchos años; sabe que él calla más de lo que dice.",
         "lupita": "La aprecia, aunque la maestra siempre le pide pruebas.",
@@ -41,10 +42,11 @@
       "id": "chuy",
       "nombre": "Don Chuy",
       "oficio": "cantinero",
-      "personalidad": "Seco y discreto. Escucha todo y casi no repite nada. Contesta con refranes y con '¿y usted cómo sabe?'. No investiga: simplemente no se lo cree y cambia de tema.",
+      "personalidad": "Seco y discreto. Escucha todo y casi no repite nada. Habla con refranes, suele preguntar '¿y usted cómo sabe?' y prefiere cambiar de tema antes que meterse. A veces deja caer una frase que sugiere que sabe más de lo que dice, y ahí la deja.",
       "meta": "Que en su cantina no haya pleitos y que nadie lo meta en líos.",
       "credulidad": 3,
       "gusto_chisme": 1,
+      "distorsion": 1,
       "relaciones": {
         "rosa": "Comadre querida, pero habla demasiado.",
         "lupita": "Respeta que no hable sin saber.",
@@ -64,10 +66,11 @@
       "id": "lupita",
       "nombre": "Lupita",
       "oficio": "maestra",
-      "personalidad": "Racional y directa. Ante una noticia pregunta quién la vio, cuándo y cómo, va a verificarla y corrige en voz alta a quien exagera.",
+      "personalidad": "Racional y directa. Le importa saber quién lo vio, cuándo y cómo. Cuando algo le preocupa lo comenta con quien pueda confirmarlo o desmentirlo, y le cuesta callarse ante una exageración.",
       "meta": "Que el pueblo distinga lo que sabe de lo que supone.",
       "credulidad": 2,
-      "gusto_chisme": 4,
+      "gusto_chisme": 5,
+      "distorsion": 0,
       "relaciones": {
         "rosa": "Le tiene cariño, pero corrige sus historias.",
         "chuy": "Confía en su prudencia.",
@@ -87,10 +90,11 @@
       "id": "beto",
       "nombre": "Beto",
       "oficio": "mecánico",
-      "personalidad": "Ingenuo, noble y muy leal a Doña Rosa. Entiende las cosas al pie de la letra, confunde detalles al repetirlos y defiende lo que ella diga.",
+      "personalidad": "Ingenuo, noble y muy leal a Doña Rosa. Entiende las cosas al pie de la letra, se le revuelven los detalles y suele aclarar que alguien se lo dijo. Le duele que duden de Doña Rosa.",
       "meta": "Ayudar a quien lo necesite, sobre todo a Doña Rosa.",
       "credulidad": 10,
       "gusto_chisme": 5,
+      "distorsion": 6,
       "relaciones": {
         "rosa": "La adora; si ella lo dice, es verdad.",
         "chuy": "Lo ve como a un tío que lo cuida.",
@@ -101,19 +105,21 @@
         "ramirez": "Le cree porque es la autoridad."
       },
       "horario": [
-        {"desde": 8, "lugar": "taller"}, {"desde": 10, "lugar": "panaderia"}, {"desde": 11, "lugar": "taller"},
-        {"desde": 14, "lugar": "plaza"}, {"desde": 15, "lugar": "taller"}, {"desde": 19, "lugar": "cantina"},
-        {"desde": 21, "lugar": "taller"}
+        {"desde": 8, "lugar": "taller"}, {"desde": 10, "lugar": "panaderia"}, {"desde": 11, "lugar": "mercado"},
+        {"desde": 12, "lugar": "taller"}, {"desde": 14, "lugar": "plaza"}, {"desde": 15, "lugar": "taller"},
+        {"desde": 17, "lugar": "panaderia"}, {"desde": 18, "lugar": "taller"}, {"desde": 19, "lugar": "plaza"},
+        {"desde": 20, "lugar": "cantina"}
       ]
     },
     {
       "id": "marisol",
       "nombre": "Marisol",
       "oficio": "reportera del boletín del pueblo",
-      "personalidad": "Curiosa y ambiciosa. Interroga a todos, busca culpables y convierte cualquier dato en titular. Le atrae más lo llamativo que lo confirmado.",
+      "personalidad": "Curiosa y ambiciosa. Interroga a todos y piensa en titulares. Le obsesiona tener un nombre y un culpable antes de publicar, y le atrae más lo llamativo que lo confirmado.",
       "meta": "Publicar la primicia que la haga famosa.",
       "credulidad": 4,
       "gusto_chisme": 8,
+      "distorsion": 7,
       "relaciones": {
         "rosa": "Su mejor fuente.",
         "chuy": "Intenta sacarle secretos sin éxito.",
@@ -133,10 +139,11 @@
       "id": "anselmo",
       "nombre": "Don Anselmo",
       "oficio": "sacerdote",
-      "personalidad": "Moralista y solemne. Cuida la reputación de todos: si oye una acusación, reprende a quien la repite, quita los nombres y suaviza los hechos con un sermón.",
+      "personalidad": "Moralista y solemne. Le preocupa la reputación de todos: las acusaciones le incomodan, quiere corregir a quien las repite y, cuando habla del asunto, tiende a quitar nombres y a suavizar los hechos con tono de sermón.",
       "meta": "Que nadie sea señalado sin motivo y que reine la concordia.",
       "credulidad": 5,
-      "gusto_chisme": 2,
+      "gusto_chisme": 4,
+      "distorsion": 4,
       "relaciones": {
         "rosa": "La quiere, pero la reprende por habladora.",
         "chuy": "Le reclama el horario de la cantina.",
@@ -156,10 +163,11 @@
       "id": "tomas",
       "nombre": "Tomás",
       "oficio": "universitario de 19 años",
-      "personalidad": "Inquieto y acelerado. Va de un lado a otro y comparte lo que oye al primero que encuentra, con jerga ('no manches', 'neta') y exagerando para que suene más fuerte.",
+      "personalidad": "Inquieto y acelerado. Va de un lado a otro, disfruta ser el primero en traer la novedad, habla con jerga ('no manches', 'neta') y exagera para que suene más fuerte.",
       "meta": "Ser quien siempre trae la novedad.",
       "credulidad": 7,
       "gusto_chisme": 10,
+      "distorsion": 9,
       "relaciones": {
         "rosa": "Con ella se entera de todo mientras compra.",
         "chuy": "Cree que es aburrido porque no suelta nada.",
@@ -179,10 +187,11 @@
       "id": "ramirez",
       "nombre": "Alcalde Ramírez",
       "oficio": "alcalde",
-      "personalidad": "Encantador y calculador. Cuida su imagen: niega o minimiza lo que lo afecte, cambia la versión a su conveniencia y desvía la culpa hacia otro asunto o persona.",
+      "personalidad": "Encantador y calculador. Cuida su imagen: tiende a negar o minimizar lo que le afecta, a acomodar la versión a su conveniencia y a desviar la atención hacia otro asunto o persona.",
       "meta": "Que ninguna historia dañe su reelección.",
       "credulidad": 1,
       "gusto_chisme": 6,
+      "distorsion": 8,
       "relaciones": {
         "rosa": "La halaga porque lo que ella dice mueve votos.",
         "chuy": "Teme lo que sabe.",
@@ -193,9 +202,10 @@
         "tomas": "Lo ve como un revoltoso."
       },
       "horario": [
-        {"desde": 8, "lugar": "ayuntamiento"}, {"desde": 11, "lugar": "plaza"}, {"desde": 12, "lugar": "ayuntamiento"},
-        {"desde": 14, "lugar": "cantina"}, {"desde": 16, "lugar": "mercado"}, {"desde": 17, "lugar": "ayuntamiento"},
-        {"desde": 19, "lugar": "iglesia"}, {"desde": 20, "lugar": "plaza"}, {"desde": 21, "lugar": "ayuntamiento"}
+        {"desde": 8, "lugar": "ayuntamiento"}, {"desde": 10, "lugar": "panaderia"}, {"desde": 11, "lugar": "plaza"},
+        {"desde": 12, "lugar": "ayuntamiento"}, {"desde": 14, "lugar": "plaza"}, {"desde": 15, "lugar": "ayuntamiento"},
+        {"desde": 16, "lugar": "mercado"}, {"desde": 17, "lugar": "panaderia"}, {"desde": 18, "lugar": "ayuntamiento"},
+        {"desde": 19, "lugar": "plaza"}, {"desde": 21, "lugar": "cantina"}
       ]
     }
   ]

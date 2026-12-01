@@ -35,6 +35,7 @@ class Personaje(BaseModel):
     meta: str
     credulidad: int = Field(ge=0, le=10)
     gusto_chisme: int = Field(ge=0, le=10)
+    distorsion: int = Field(ge=0, le=10)  # cuánto cambia una historia al contarla
     relaciones: dict[str, str]
     horario: list[Bloque] = Field(min_length=1)
 

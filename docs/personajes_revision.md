@@ -1,45 +1,33 @@
-# Revisión de personajes (antes de la Fase 2)
+# Personajes
 
-Borrador escrito con IA. Los 4 integrantes deben leerlo y decidir qué cambiar. La fuente es `data/town.json`.
-Credulidad y chisme van de 0 a 10.
+**Estado:** revisados por los 4 integrantes (confirmado el 30-nov-2026). Los ajustes propuestos en la revisión ya están aplicados en `data/town.json`, que es la fuente.
 
-| Nombre | Oficio | Cómo se comporta | Cred. | Chisme | Relaciones principales |
-|---|---|---|:-:|:-:|---|
-| Doña Rosa | Panadera | Cálida; cuenta todo como confidencia | 6 | 9 | Quiere a Beto; comadre de Don Chuy; fuente de Marisol |
-| Don Chuy | Cantinero | Seco, refranes; no lo cree y cambia de tema | 3 | 1 | Protege a Beto; esquiva a Marisol; calla cosas del alcalde |
-| Lupita | Maestra | Pide pruebas, verifica y corrige en voz alta | 2 | 4 | Corrige a Rosa; exige cuentas al alcalde |
-| Beto | Mecánico | Ingenuo y leal; confunde detalles al repetir | 10 | 5 | Adora a Rosa; le gusta Marisol; cree al alcalde |
-| Marisol | Reportera | Interroga, busca culpables, hace titulares | 4 | 8 | Fuente: Rosa; quiere destapar al alcalde |
-| Don Anselmo | Sacerdote | Reprende, quita nombres y suaviza | 5 | 2 | Regaña a Rosa; frena a Marisol; apoya al alcalde en público |
-| Tomás | Universitario | Acelerado, jerga; exagera y cuenta al primero que ve | 7 | 10 | Cuate de Beto; quiere colaborar con Marisol |
-| Alcalde Ramírez | Alcalde | Encantador; cambia la versión a su favor | 1 | 6 | Usa a Beto; teme a Don Chuy y a Lupita |
+Los tres rasgos van de 0 a 10.
 
-## Qué tan distintos son
+| Nombre | Oficio | Cómo es | Cred. | Chisme | Distorsión | Relaciones principales |
+|---|---|---|:-:|:-:|:-:|---|
+| Doña Rosa | Panadera | Cálida; cuenta todo como confidencia | 6 | 9 | 5 | Quiere a Beto; comadre de Don Chuy |
+| Don Chuy | Cantinero | Seco, con refranes; insinúa que sabe más | 3 | 1 | 1 | Protege a Beto; esquiva a Marisol |
+| Lupita | Maestra | Quiere saber quién lo vio; no deja pasar exageraciones | 2 | 5 | 0 | Corrige a Rosa; exige cuentas al alcalde |
+| Beto | Mecánico | Ingenuo y leal; se le revuelven los detalles | 10 | 5 | 6 | Adora a Rosa; le gusta Marisol |
+| Marisol | Reportera | Busca nombre, culpable y titular | 4 | 8 | 7 | Su fuente es Rosa; quiere destapar al alcalde |
+| Don Anselmo | Sacerdote | Corrige a quien acusa; suaviza | 5 | 4 | 4 | Regaña a Rosa; frena a Marisol |
+| Tomás | Universitario | Acelerado, con jerga, exagera | 7 | 10 | 9 | Cuate de Beto; quiere colaborar con Marisol |
+| Alcalde Ramírez | Alcalde | Encantador; acomoda la versión | 1 | 6 | 8 | Usa a Beto; teme a Don Chuy y a Lupita |
 
-Los rasgos entran al prompt en tres tramos (0-3, 4-6, 7-10). Dos personajes en el mismo tramo reciben la misma instrucción de conducta y solo los separa su texto de personalidad.
+## Cómo influyen en la conducta
+Los rasgos y la personalidad se le describen al modelo como **inclinaciones**. Ningún código decide si un personaje cuenta, calla o cambia un rumor: lo decide el modelo en cada situación, según carácter, meta, relaciones y recuerdos. Los horarios son costumbres, no obligaciones.
 
-| Grupo que se parece | Por qué | Ajuste propuesto |
-|---|---|---|
-| Don Chuy, Lupita, Don Anselmo | Los tres frenan el rumor | Lupita: chisme 4 → 5 y "repite el rumor solo para comprobarlo o desmentirlo". Anselmo: chisme 2 → 4, porque habla del asunto para reprender |
-| Rosa, Marisol, Tomás | Los tres en el tramo alto de chisme | Marisol: "antes de contarlo intenta sacar un nombre". Rosa y Tomás ya tienen voz propia |
-| Beto y Tomás | Ambos crédulos | Beto: "al repetir cambia un detalle y siempre aclara que se lo dijo alguien" |
+Para el análisis: a cada agente se le dice cuánto tiende a distorsionar, así que ver más deformación en quien tiene `distorsion` alta es esperable por diseño. Lo que se puede medir es cuánto lo refleja el modelo y cómo se acumula en la cadena.
 
-**Riesgo de personaje plano:** Don Chuy, que casi no habla del tema, se verá poco en la demo. Propuesta: agregar "anoche vio algo cerca de la panadería y no quiere decir qué".
+## Cambios aplicados tras la revisión
+- Rasgo nuevo `distorsion`.
+- Lupita: chisme 4 → 5. Anselmo: chisme 2 → 4.
+- Personalidades reescritas como formas de ser y no como pasos a seguir.
+- Don Chuy deja caer que sabe más de lo que dice. Se descartó que hubiera visto algo en la panadería: habría metido el tema del rumor de prueba antes de plantarlo y contaminado los datos.
+- Beto y el alcalde cambiaron de horario para coincidir con quienes se relacionan.
 
-**Rasgo nuevo propuesto:** `distorsion` (0-10), cuánto cambia la historia al contarla. Separa a los grupos y da una variable para analizar la deformación.
-
-| Rosa | Chuy | Lupita | Beto | Marisol | Anselmo | Tomás | Ramírez |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 5 | 1 | 0 | 6 | 7 | 4 | 9 | 8 |
-
-## Errores del borrador en los horarios
-Las relaciones dicen que a Beto le gusta Marisol y que el alcalde usa a Beto, pero según la rutina base nunca coinciden. Beto y el alcalde pasan solos 8 de las 14 horas.
-
-Propuesta:
-- Beto: 8 taller, 10 panadería, 11 mercado, 12 taller, 14 plaza, 15 taller, 17 panadería, 18 taller, 19 plaza, 20 cantina.
-- Alcalde: 8 ayuntamiento, 10 panadería, 11 plaza, 12 ayuntamiento, 14 plaza, 15 ayuntamiento, 16 mercado, 17 panadería, 18 ayuntamiento, 19 plaza, 21 cantina.
-
-| Horas juntos o solos (de 14) | Ahora | Con la propuesta |
+| Horas juntos o solos (de 14) | Antes | Ahora |
 |---|:-:|:-:|
 | Beto con Rosa | 2 | 5 |
 | Beto con Marisol | 0 | 4 |
@@ -47,15 +35,5 @@ Propuesta:
 | Beto solo | 8 | 6 |
 | Alcalde solo | 8 | 7 |
 
-La rutina es una sugerencia para el modelo; los agentes pueden decidir otra cosa.
-
 ## Para la demo
-El rumor de prueba trata de la panadería, así que Doña Rosa sería la afectada y debería saber si es cierto. Conviene plantarlo en otra persona (por ejemplo Tomás o Beto).
-
-## Visto bueno
-| Integrante | Revisó | Cambios que pide |
-|---|:-:|---|
-| 1 | [ ] | |
-| 2 | [ ] | |
-| 3 | [ ] | |
-| 4 | [ ] | |
+El rumor de prueba trata de la panadería, así que Doña Rosa sería la afectada. Conviene plantarlo en otra persona, por ejemplo Tomás o Beto.
