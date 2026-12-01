@@ -20,7 +20,9 @@ En una computadora nueva, instala primero el proyecto siguiendo la sección **In
 No actives facturación todavía: eso es para las corridas finales.
 
 ## 2. Guardarla en `.env`
-Abre la carpeta `mundo-interactivo` en VS Code, abre una terminal (menú **Terminal > New Terminal**) y ejecuta:
+`.env` es un archivo de texto dentro de la carpeta del proyecto **en tu computadora**. No se sube a GitHub ni se edita en la página de GitHub: git lo ignora. Cada integrante tiene el suyo.
+
+Abre la carpeta `mundo-interactivo` en VS Code (**File > Open Folder**), abre una terminal (**Terminal > New Terminal**) y ejecuta:
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
@@ -52,7 +54,7 @@ git check-ignore .env
 | TPM | tokens por minuto | |
 | RPD | llamadas por día | |
 
-3. En `.env`, pon `LLM_RPM` igual a tu RPM o un poco menor.
+3. En `.env`, pon `LLM_RPM` igual a tu RPM o un poco menor. Si no encuentras los valores, deja `10` y continúa.
 
 Los límites son por proyecto, no por key. El contador diario se reinicia a medianoche del Pacífico (2:00 a. m. en el centro de México durante el invierno).
 

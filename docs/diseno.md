@@ -9,6 +9,9 @@
 
 Un intercambio es un mensaje más su respuesta. `MAX_INTERCAMBIOS` va de 1 a 3.
 
+## El rumor
+Quien presenta escribe la problemática (máximo 200 caracteres) y elige a quién plantarla. El pueblo no simula el suceso: solo existe como algo que alguien oyó. `rumor_prueba` es un ejemplo para pruebas. La simulación y el análisis deben funcionar con cualquier texto (se implementa en la Fase 3).
+
 ## Llamadas al LLM
 Por día: una decisión por agente y tick (8 × 14 = 112) más las réplicas.
 Con 8 agentes el máximo ronda 390 llamadas con 3 intercambios y 170 con 1.

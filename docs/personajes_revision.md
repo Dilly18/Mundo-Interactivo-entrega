@@ -35,5 +35,5 @@ Para el análisis: a cada agente se le dice cuánto tiende a distorsionar, así 
 | Beto solo | 8 | 6 |
 | Alcalde solo | 8 | 7 |
 
-## Para la demo
-El rumor de prueba trata de la panadería, así que Doña Rosa sería la afectada. Conviene plantarlo en otra persona, por ejemplo Tomás o Beto.
+## El rumor
+Quien presenta pone la problemática: escribe cualquier rumor y elige a quién plantarlo. El pueblo no tiene ningún suceso previo y no hace falta que lo dicho haya pasado. El `rumor_prueba` de `town.json` (la caja de la panadería) solo es un texto de ejemplo para pruebas.
