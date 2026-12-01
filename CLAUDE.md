@@ -17,8 +17,8 @@ Lee `tasks/lessons.md` y `tasks/todo.md`. La sección "Para retomar" de `todo.md
 ## Git y GitHub
 - Remoto: `origin` = github.com/Dilly18/Mundo-Interactivo (privado).
 - Push permitido sin preguntar después de cada commit (autorizado el 1-dic-2026).
-- Cambios importantes (prompts, esquemas, simulación, frontend) en una rama propia (`fase-N`) hasta que pasen las pruebas; luego merge a `main`.
-- Al cerrar cada fase, tag anotado `fase-N` como respaldo estable. Nunca force push ni borrar ramas o tags de respaldo.
+- Cambios importantes (prompts, esquemas, simulación, frontend) en una rama propia (`trabajo/fase-N`) hasta que pasen las pruebas; luego merge a `main`.
+- Al cerrar cada fase (con visto bueno), tag anotado `fase-N` como respaldo estable. La rama vieja `fase-3` comparte nombre con su tag: súbelo con `git push origin refs/tags/fase-3`. Nunca force push ni borrar ramas o tags de respaldo.
 
 ## Comandos
 - Pruebas: `.\.venv\Scripts\python.exe -m pytest`

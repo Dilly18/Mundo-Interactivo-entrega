@@ -2,7 +2,7 @@
 
 ## Para retomar (actualizado el 1-dic-2026, 10:40)
 - **Fase actual:** 3 aprobada el 1-dic (tag `fase-3`). Sigue la Fase 4.
-- **Rama:** todo está en `main`. Para la Fase 4, crear la rama `fase-4`. Respaldos estables: tags `fase-2` y `fase-3`.
+- **Rama:** todo está en `main`. Para la Fase 4, crear la rama `trabajo/fase-4`. Respaldos estables: tags `fase-2` y `fase-3`.
 - **Corrida de referencia con Gemini:** `data/runs/20261201-103205-gemini-s42` (guardada en git a propósito). Trae `events.jsonl`, las tablas del rumor y el grafo. Sirve para el replay de la Fase 4 sin gastar cuota.
 - **Siguiente paso:** Fase 4 (frontend pixel art en vivo y replay).
 - **Cuota:** un día completo con 8 agentes y rumor gasta unas 165 llamadas y ~18 min con `LLM_RPM=10`. Repetirlo sale de `data/cache/` (local, no está en git).
