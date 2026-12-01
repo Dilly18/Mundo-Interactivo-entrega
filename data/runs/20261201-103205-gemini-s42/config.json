@@ -1,0 +1,109 @@
+{
+  "run_id": "20261201-103205-gemini-s42",
+  "creado": "2026-12-01T10:32:05",
+  "semilla": 42,
+  "proveedor": "gemini",
+  "modelo": "gemini-3.5-flash-lite",
+  "parametros": {
+    "temperatura": null,
+    "rpm": 10,
+    "concurrencia": 4,
+    "max_llamadas": 450,
+    "max_reintentos": 3,
+    "max_intercambios": 1,
+    "rumor": "Se robaron la caja de la panadería y dicen que fue alguien del pueblo.",
+    "plantar": null
+  },
+  "personalidades": [
+    {
+      "id": "rosa",
+      "nombre": "Doña Rosa",
+      "oficio": "panadera",
+      "personalidad": "Cálida y chismosa. Conoce a todos y pregunta por su familia. Le gusta contar las noticias como confidencia ('no le digas a nadie, pero...') mientras ofrece pan.",
+      "meta": "Enterarse de todo antes que nadie y que en el pueblo nadie sufra a solas.",
+      "credulidad": 6,
+      "gusto_chisme": 9,
+      "distorsion": 5
+    },
+    {
+      "id": "chuy",
+      "nombre": "Don Chuy",
+      "oficio": "cantinero",
+      "personalidad": "Seco y discreto. Escucha todo y casi no repite nada. Habla con refranes, suele preguntar '¿y usted cómo sabe?' y prefiere cambiar de tema antes que meterse. A veces deja caer una frase que sugiere que sabe más de lo que dice, y ahí la deja.",
+      "meta": "Que en su cantina no haya pleitos y que nadie lo meta en líos.",
+      "credulidad": 3,
+      "gusto_chisme": 1,
+      "distorsion": 1
+    },
+    {
+      "id": "lupita",
+      "nombre": "Lupita",
+      "oficio": "maestra",
+      "personalidad": "Racional y directa. Le importa saber quién lo vio, cuándo y cómo. Cuando algo le preocupa lo comenta con quien pueda confirmarlo o desmentirlo, y le cuesta callarse ante una exageración.",
+      "meta": "Que el pueblo distinga lo que sabe de lo que supone.",
+      "credulidad": 2,
+      "gusto_chisme": 5,
+      "distorsion": 0
+    },
+    {
+      "id": "beto",
+      "nombre": "Beto",
+      "oficio": "mecánico",
+      "personalidad": "Ingenuo, noble y muy leal a Doña Rosa. Entiende las cosas al pie de la letra, se le revuelven los detalles y suele aclarar que alguien se lo dijo. Le duele que duden de Doña Rosa.",
+      "meta": "Ayudar a quien lo necesite, sobre todo a Doña Rosa.",
+      "credulidad": 10,
+      "gusto_chisme": 5,
+      "distorsion": 6
+    },
+    {
+      "id": "marisol",
+      "nombre": "Marisol",
+      "oficio": "reportera del boletín del pueblo",
+      "personalidad": "Curiosa y ambiciosa. Interroga a todos y piensa en titulares. Le obsesiona tener un nombre y un culpable antes de publicar, y le atrae más lo llamativo que lo confirmado.",
+      "meta": "Publicar la primicia que la haga famosa.",
+      "credulidad": 4,
+      "gusto_chisme": 8,
+      "distorsion": 7
+    },
+    {
+      "id": "anselmo",
+      "nombre": "Don Anselmo",
+      "oficio": "sacerdote",
+      "personalidad": "Moralista y solemne. Le preocupa la reputación de todos: las acusaciones le incomodan, quiere corregir a quien las repite y, cuando habla del asunto, tiende a quitar nombres y a suavizar los hechos con tono de sermón.",
+      "meta": "Que nadie sea señalado sin motivo y que reine la concordia.",
+      "credulidad": 5,
+      "gusto_chisme": 4,
+      "distorsion": 4
+    },
+    {
+      "id": "tomas",
+      "nombre": "Tomás",
+      "oficio": "universitario de 19 años",
+      "personalidad": "Inquieto y acelerado. Va de un lado a otro, disfruta ser el primero en traer la novedad, habla con jerga ('no manches', 'neta') y exagera para que suene más fuerte.",
+      "meta": "Ser quien siempre trae la novedad.",
+      "credulidad": 7,
+      "gusto_chisme": 10,
+      "distorsion": 9
+    },
+    {
+      "id": "ramirez",
+      "nombre": "Alcalde Ramírez",
+      "oficio": "alcalde",
+      "personalidad": "Encantador y calculador. Cuida su imagen: tiende a negar o minimizar lo que le afecta, a acomodar la versión a su conveniencia y a desviar la atención hacia otro asunto o persona.",
+      "meta": "Que ninguna historia dañe su reelección.",
+      "credulidad": 1,
+      "gusto_chisme": 6,
+      "distorsion": 8
+    }
+  ],
+  "estado": "completada",
+  "estadisticas": {
+    "llamadas": 13,
+    "aciertos_cache": 152,
+    "respuestas_invalidas": 1,
+    "errores_transitorios": 0,
+    "tokens_entrada": 7321,
+    "tokens_salida": 2387,
+    "duracion_segundos": 65.09
+  }
+}
