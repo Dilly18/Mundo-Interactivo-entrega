@@ -1,0 +1,9 @@
+python-dotenv
+google-genai
+anthropic
+fastapi
+uvicorn[standard]
+websockets
+pandas
+networkx
+matplotlib
