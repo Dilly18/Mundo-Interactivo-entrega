@@ -20,6 +20,10 @@ Al terminar cada tick, una llamada extra clasifica los mensajes de las conversac
 - `deformacion` (0-10): cuánto cambió respecto del original; `null` si solo lo comenta.
 - `cambios`: qué agregó, quitó o cambió.
 
+Si el rumor se mezcla con un chisme inventado, los mensajes que solo hablan del otro chisme cuentan como `false`. Cuando las historias ya se fusionaron, el juez distingue peor: por eso existe la `similitud` como contraste.
+
+Los prompts de los personajes no dependen del juez. Cambiar las instrucciones del juez y repetir la corrida solo vuelve a pedir los juicios (unas 14 llamadas); el resto sale de la caché.
+
 El juez no es un personaje y no influye en ellos: solo etiqueta. Por eso no se le pregunta al propio agente si habla del rumor plantado, ya que para eso habría que mostrarle el rumor aunque no lo hubiera oído. Quien recibe un mensaje con `sobre_rumor` pasa a conocer el rumor. Si el juez falla, los mensajes de ese tick quedan sin etiqueta (`null`), se registra un `error` con agente `juez` y la corrida sigue. Hay que validarlo contra los ~30 mensajes etiquetados a mano por el equipo.
 
 ### Análisis
