@@ -1,27 +1,57 @@
-# Pueblo de Agentes de IA
+# Mundo Interactivo
 
 Simulación de un pueblo virtual donde viven agentes controlados por un LLM. Cada agente tiene personalidad, memoria y metas; conversan entre ellos y toman decisiones solos. Durante la demo, el salón **planta un rumor** y observamos cómo se propaga y se deforma.
 
 Proyecto final de *Introducción a Datos* (Ing. en Datos e Inteligencia Artificial).
+
+## Estado
+**Fase 1 lista:** un día del pueblo corre por consola con un LLM falso (`mock`), sin internet ni API key.
+Todavía no hay LLM real, rumor, interfaz web ni análisis.
 
 ## Qué se mide (parte de datos)
 - Grafo de propagación del rumor (quién se lo contó a quién y en qué turno)
 - Índice de deformación (0-10) del rumor en cada retransmisión
 - Comparación entre corridas con distintas personalidades
 
+## Instalación (Windows, Python 3.11 o superior)
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env   # solo hace falta con un LLM real
+```
+En macOS o Linux: `python3 -m venv .venv` y `.venv/bin/python` en los comandos.
+
+**Nunca subas el archivo `.env` al repositorio** y no pegues tu API key en chats ni capturas.
+
+## Uso
+```powershell
+# Un día con 3 agentes, mostrando lo que piensan
+.\.venv\Scripts\python.exe -m backend.run --provider mock --agentes 3 --pensamientos
+
+# Los 8 agentes, o una selección
+.\.venv\Scripts\python.exe -m backend.run --provider mock
+.\.venv\Scripts\python.exe -m backend.run --provider mock --agentes rosa,beto,tomas --semilla 7
+
+# Pruebas
+.\.venv\Scripts\python.exe -m pytest
+```
+Cada corrida queda en `data/runs/<run_id>/` con `events.jsonl` y `config.json` (ver [docs/diseno.md](docs/diseno.md)).
+Para conservar una corrida final en git: `git add -f data/runs/<run_id>`.
+
 ## Estructura
 ```
 backend/    Simulación, agentes, llamadas al LLM
 frontend/   Mapa 2D y panel en vivo (navegador)
-data/       Registros de las corridas (CSV/JSON)
-analysis/   Notebooks y gráficas del experimento
-docs/       Bitácora de uso de IA, diseño del pueblo
+data/       town.json (editable) y registros de las corridas
+analysis/   Grafo, métricas y gráficas del experimento
+docs/       Bitácora de uso de IA y diseño
+tests/      Pruebas automáticas
+tasks/      Pendientes y lecciones aprendidas
 ```
 
-## Configuración
-1. Copia `.env.example` a `.env` y pon tu API key (cada integrante usa la suya).
-2. `pip install -r requirements.txt`
-3. **Nunca subas el archivo `.env` al repositorio.**
+## Editar el pueblo
+Lugares y personajes viven en `data/town.json`. `credulidad` y `gusto_chisme` van de 0 a 10.
+Después de editar, corre las pruebas: detectan ids mal escritos y relaciones faltantes.
 
 ## Equipo y roles
 | Rol | Responsable |
