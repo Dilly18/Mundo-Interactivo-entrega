@@ -1,10 +1,10 @@
 # Pendientes (demo: 7 de diciembre de 2026)
 
 ## Para retomar (actualizado el 1-dic-2026, 10:40)
-- **Fase actual:** 3 terminada en código; **falta el visto bueno del equipo** para ponerle el tag `fase-3`.
-- **Rama:** todo está en `main` (la rama `fase-3` ya se unió). Respaldo estable anterior: tag `fase-2`.
+- **Fase actual:** 3 aprobada el 1-dic (tag `fase-3`). Sigue la Fase 4.
+- **Rama:** todo está en `main`. Para la Fase 4, crear la rama `fase-4`. Respaldos estables: tags `fase-2` y `fase-3`.
 - **Corrida de referencia con Gemini:** `data/runs/20261201-103205-gemini-s42` (guardada en git a propósito). Trae `events.jsonl`, las tablas del rumor y el grafo. Sirve para el replay de la Fase 4 sin gastar cuota.
-- **Siguiente paso:** Fase 4 (frontend pixel art en vivo y replay), después de que el equipo apruebe la Fase 3.
+- **Siguiente paso:** Fase 4 (frontend pixel art en vivo y replay).
 - **Cuota:** un día completo con 8 agentes y rumor gasta unas 165 llamadas y ~18 min con `LLM_RPM=10`. Repetirlo sale de `data/cache/` (local, no está en git).
 
 ## Fases
@@ -17,7 +17,7 @@
   - [x] Corrida real de un día con 8 agentes (163 llamadas, 16 min, 161k/21k tokens, 0 inválidas, 17 errores 429 reintentados)
   - [x] Segunda pasada desde caché (0 llamadas, eventos idénticos)
   - [x] Los rasgos se notan: Tomás y Marisol con rumor en 12/12 mensajes, Don Chuy 0 y casi callado
-- [ ] 3. Rumor, propagación, grafo y deformación (código listo; falta el visto bueno)
+- [x] 3. Rumor, propagación, grafo y deformación (aprobada el 1-dic, tag `fase-3`)
   - [x] Prompt: solo existen las personas del pueblo
   - [x] `--rumor`, `--plantar`, `--sin-rumor`; evento `rumor`
   - [x] Juez por tick: `sobre_rumor`, `deformacion`, `cambios` (sustituye a pedirle la marca al agente, para no mostrarle el rumor)
@@ -40,5 +40,5 @@
 - [ ] Seguir `docs/tutorial_gemini.md` (key en `.env` y límites)
 - [ ] Antes de Fase 4/5: activar facturación en un proyecto de Gemini
 - [ ] Llenar la columna "Quién" de la bitácora
-- [ ] Agregar a los compañeros como colaboradores en GitHub (Settings > Collaborators)
+- [ ] Agregar a los compañeros como colaboradores en GitHub (listo salvo uno, que se agrega después)
 - [ ] Etiquetar a mano ~30 mensajes (Fase 3/5)
