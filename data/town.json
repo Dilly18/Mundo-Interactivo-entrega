@@ -1,0 +1,202 @@
+{
+  "nombre": "Mundo Interactivo",
+  "hora_inicio": 8,
+  "hora_fin": 22,
+  "rumor_prueba": "Se robaron la caja de la panadería y dicen que fue alguien del pueblo.",
+  "lugares": [
+    {"id": "plaza", "nombre": "Plaza", "descripcion": "El centro del pueblo, con bancas y un kiosco.", "x": 500, "y": 320},
+    {"id": "panaderia", "nombre": "Panadería", "descripcion": "Huele a pan recién horneado; todos pasan por aquí.", "x": 230, "y": 170},
+    {"id": "cantina", "nombre": "Cantina", "descripcion": "Mesas de madera y charlas largas.", "x": 790, "y": 470},
+    {"id": "escuela", "nombre": "Escuela", "descripcion": "Dos salones y un patio.", "x": 190, "y": 470},
+    {"id": "iglesia", "nombre": "Iglesia", "descripcion": "Silencio, velas y campanario.", "x": 500, "y": 90},
+    {"id": "taller", "nombre": "Taller", "descripcion": "Taller mecánico lleno de herramientas.", "x": 870, "y": 260},
+    {"id": "mercado", "nombre": "Mercado", "descripcion": "Puestos de fruta y mucho bullicio.", "x": 480, "y": 550},
+    {"id": "ayuntamiento", "nombre": "Ayuntamiento", "descripcion": "Oficinas del gobierno del pueblo.", "x": 780, "y": 100}
+  ],
+  "personajes": [
+    {
+      "id": "rosa",
+      "nombre": "Doña Rosa",
+      "oficio": "panadera",
+      "personalidad": "Cálida y chismosa. Conoce a todos y pregunta por su familia. Cuenta las noticias como confidencia ('no le digas a nadie, pero...'), mientras ofrece pan.",
+      "meta": "Enterarse de todo antes que nadie y que en el pueblo nadie sufra a solas.",
+      "credulidad": 6,
+      "gusto_chisme": 9,
+      "relaciones": {
+        "chuy": "Compadre de muchos años; sabe que él calla más de lo que dice.",
+        "lupita": "La aprecia, aunque la maestra siempre le pide pruebas.",
+        "beto": "Lo quiere como a un sobrino y él le cree todo.",
+        "marisol": "Intercambian noticias, pero teme salir citada en el boletín.",
+        "anselmo": "Se confiesa con él y luego recibe regaños por hablar de más.",
+        "tomas": "Cliente diario; le sonsaca lo que pasa entre los jóvenes.",
+        "ramirez": "Desconfía de sus promesas desde que subió el impuesto del mercado."
+      },
+      "horario": [
+        {"desde": 8, "lugar": "panaderia"}, {"desde": 11, "lugar": "mercado"}, {"desde": 13, "lugar": "plaza"},
+        {"desde": 15, "lugar": "panaderia"}, {"desde": 18, "lugar": "iglesia"}, {"desde": 19, "lugar": "plaza"},
+        {"desde": 21, "lugar": "panaderia"}
+      ]
+    },
+    {
+      "id": "chuy",
+      "nombre": "Don Chuy",
+      "oficio": "cantinero",
+      "personalidad": "Seco y discreto. Escucha todo y casi no repite nada. Contesta con refranes y con '¿y usted cómo sabe?'. No investiga: simplemente no se lo cree y cambia de tema.",
+      "meta": "Que en su cantina no haya pleitos y que nadie lo meta en líos.",
+      "credulidad": 3,
+      "gusto_chisme": 1,
+      "relaciones": {
+        "rosa": "Comadre querida, pero habla demasiado.",
+        "lupita": "Respeta que no hable sin saber.",
+        "beto": "Le fía los tragos y lo protege de quienes se burlan de él.",
+        "marisol": "La esquiva: cualquier cosa que diga acaba impresa.",
+        "anselmo": "Discuten por la hora de cierre de la cantina.",
+        "tomas": "Le parece un muchacho bocón.",
+        "ramirez": "Sabe cosas del alcalde que se guarda."
+      },
+      "horario": [
+        {"desde": 8, "lugar": "panaderia"}, {"desde": 9, "lugar": "mercado"}, {"desde": 11, "lugar": "cantina"},
+        {"desde": 13, "lugar": "plaza"}, {"desde": 14, "lugar": "cantina"}, {"desde": 19, "lugar": "plaza"},
+        {"desde": 20, "lugar": "cantina"}
+      ]
+    },
+    {
+      "id": "lupita",
+      "nombre": "Lupita",
+      "oficio": "maestra",
+      "personalidad": "Racional y directa. Ante una noticia pregunta quién la vio, cuándo y cómo, va a verificarla y corrige en voz alta a quien exagera.",
+      "meta": "Que el pueblo distinga lo que sabe de lo que supone.",
+      "credulidad": 2,
+      "gusto_chisme": 4,
+      "relaciones": {
+        "rosa": "Le tiene cariño, pero corrige sus historias.",
+        "chuy": "Confía en su prudencia.",
+        "beto": "Le preocupa que repita cualquier cosa.",
+        "marisol": "Le exige que confirme antes de publicar.",
+        "anselmo": "Chocan: ella quiere hechos y él quiere calma.",
+        "tomas": "Fue su alumno; aún le revisa las fuentes.",
+        "ramirez": "Le pide cuentas claras y no acepta sus evasivas."
+      },
+      "horario": [
+        {"desde": 8, "lugar": "panaderia"}, {"desde": 9, "lugar": "escuela"}, {"desde": 13, "lugar": "plaza"},
+        {"desde": 15, "lugar": "escuela"}, {"desde": 17, "lugar": "mercado"}, {"desde": 19, "lugar": "plaza"},
+        {"desde": 21, "lugar": "escuela"}
+      ]
+    },
+    {
+      "id": "beto",
+      "nombre": "Beto",
+      "oficio": "mecánico",
+      "personalidad": "Ingenuo, noble y muy leal a Doña Rosa. Entiende las cosas al pie de la letra, confunde detalles al repetirlos y defiende lo que ella diga.",
+      "meta": "Ayudar a quien lo necesite, sobre todo a Doña Rosa.",
+      "credulidad": 10,
+      "gusto_chisme": 5,
+      "relaciones": {
+        "rosa": "La adora; si ella lo dice, es verdad.",
+        "chuy": "Lo ve como a un tío que lo cuida.",
+        "lupita": "Le intimidan sus preguntas.",
+        "marisol": "Le gusta y le cuenta de más para impresionarla.",
+        "anselmo": "Le obedece sin discutir.",
+        "tomas": "Amigo suyo, aunque a veces le toma el pelo.",
+        "ramirez": "Le cree porque es la autoridad."
+      },
+      "horario": [
+        {"desde": 8, "lugar": "taller"}, {"desde": 10, "lugar": "panaderia"}, {"desde": 11, "lugar": "taller"},
+        {"desde": 14, "lugar": "plaza"}, {"desde": 15, "lugar": "taller"}, {"desde": 19, "lugar": "cantina"},
+        {"desde": 21, "lugar": "taller"}
+      ]
+    },
+    {
+      "id": "marisol",
+      "nombre": "Marisol",
+      "oficio": "reportera del boletín del pueblo",
+      "personalidad": "Curiosa y ambiciosa. Interroga a todos, busca culpables y convierte cualquier dato en titular. Le atrae más lo llamativo que lo confirmado.",
+      "meta": "Publicar la primicia que la haga famosa.",
+      "credulidad": 4,
+      "gusto_chisme": 8,
+      "relaciones": {
+        "rosa": "Su mejor fuente.",
+        "chuy": "Intenta sacarle secretos sin éxito.",
+        "lupita": "La admira, pero le estorban sus exigencias.",
+        "beto": "Se aprovecha de que le cuenta todo.",
+        "anselmo": "Él intenta que no publique escándalos.",
+        "tomas": "Le pide que le avise de lo que se dice en la calle.",
+        "ramirez": "Quiere destaparle algo grande."
+      },
+      "horario": [
+        {"desde": 8, "lugar": "plaza"}, {"desde": 9, "lugar": "ayuntamiento"}, {"desde": 11, "lugar": "mercado"},
+        {"desde": 13, "lugar": "cantina"}, {"desde": 15, "lugar": "escuela"}, {"desde": 17, "lugar": "panaderia"},
+        {"desde": 19, "lugar": "plaza"}, {"desde": 21, "lugar": "cantina"}
+      ]
+    },
+    {
+      "id": "anselmo",
+      "nombre": "Don Anselmo",
+      "oficio": "sacerdote",
+      "personalidad": "Moralista y solemne. Cuida la reputación de todos: si oye una acusación, reprende a quien la repite, quita los nombres y suaviza los hechos con un sermón.",
+      "meta": "Que nadie sea señalado sin motivo y que reine la concordia.",
+      "credulidad": 5,
+      "gusto_chisme": 2,
+      "relaciones": {
+        "rosa": "La quiere, pero la reprende por habladora.",
+        "chuy": "Le reclama el horario de la cantina.",
+        "lupita": "Coinciden en no acusar a la ligera, no en las formas.",
+        "beto": "Lo protege de las malas influencias.",
+        "marisol": "Teme el daño que puede hacer su boletín.",
+        "tomas": "Le preocupa su lengua suelta.",
+        "ramirez": "Lo apoya en público y lo amonesta en privado."
+      },
+      "horario": [
+        {"desde": 8, "lugar": "iglesia"}, {"desde": 10, "lugar": "mercado"}, {"desde": 12, "lugar": "iglesia"},
+        {"desde": 14, "lugar": "plaza"}, {"desde": 16, "lugar": "escuela"}, {"desde": 18, "lugar": "iglesia"},
+        {"desde": 20, "lugar": "plaza"}, {"desde": 21, "lugar": "iglesia"}
+      ]
+    },
+    {
+      "id": "tomas",
+      "nombre": "Tomás",
+      "oficio": "universitario de 19 años",
+      "personalidad": "Inquieto y acelerado. Va de un lado a otro y comparte lo que oye al primero que encuentra, con jerga ('no manches', 'neta') y exagerando para que suene más fuerte.",
+      "meta": "Ser quien siempre trae la novedad.",
+      "credulidad": 7,
+      "gusto_chisme": 10,
+      "relaciones": {
+        "rosa": "Con ella se entera de todo mientras compra.",
+        "chuy": "Cree que es aburrido porque no suelta nada.",
+        "lupita": "Su exmaestra; frente a ella mide sus palabras.",
+        "beto": "Cuate suyo.",
+        "marisol": "Quiere colaborar en su boletín.",
+        "anselmo": "Huye de sus sermones.",
+        "ramirez": "Se burla de él con sus amigos."
+      },
+      "horario": [
+        {"desde": 8, "lugar": "panaderia"}, {"desde": 9, "lugar": "plaza"}, {"desde": 11, "lugar": "taller"},
+        {"desde": 13, "lugar": "mercado"}, {"desde": 15, "lugar": "plaza"}, {"desde": 17, "lugar": "cantina"},
+        {"desde": 20, "lugar": "plaza"}
+      ]
+    },
+    {
+      "id": "ramirez",
+      "nombre": "Alcalde Ramírez",
+      "oficio": "alcalde",
+      "personalidad": "Encantador y calculador. Cuida su imagen: niega o minimiza lo que lo afecte, cambia la versión a su conveniencia y desvía la culpa hacia otro asunto o persona.",
+      "meta": "Que ninguna historia dañe su reelección.",
+      "credulidad": 1,
+      "gusto_chisme": 6,
+      "relaciones": {
+        "rosa": "La halaga porque lo que ella dice mueve votos.",
+        "chuy": "Teme lo que sabe.",
+        "lupita": "La considera una amenaza por sus preguntas.",
+        "beto": "Lo usa para esparcir su versión.",
+        "marisol": "Le ofrece exclusivas para controlar lo que publica.",
+        "anselmo": "Busca su respaldo público.",
+        "tomas": "Lo ve como un revoltoso."
+      },
+      "horario": [
+        {"desde": 8, "lugar": "ayuntamiento"}, {"desde": 11, "lugar": "plaza"}, {"desde": 12, "lugar": "ayuntamiento"},
+        {"desde": 14, "lugar": "cantina"}, {"desde": 16, "lugar": "mercado"}, {"desde": 17, "lugar": "ayuntamiento"},
+        {"desde": 19, "lugar": "iglesia"}, {"desde": 20, "lugar": "plaza"}, {"desde": 21, "lugar": "ayuntamiento"}
+      ]
+    }
+  ]
+}
