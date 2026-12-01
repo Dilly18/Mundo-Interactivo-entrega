@@ -7,7 +7,7 @@ Lee `tasks/lessons.md` y `tasks/todo.md`.
 
 ## Reglas
 - Trabaja por fases; al terminar cada una, muestra evidencia (pruebas, corrida, logs) y espera el visto bueno.
-- No empieces la Fase 2 sin que el equipo confirme que los 4 revisaron los personajes.
+- Los personajes ya fueron revisados por el equipo: no cambies `data/town.json` sin avisar.
 - Cambios mínimos, sin sobreingeniería, causa raíz antes que parches. Docstrings breves en español.
 - Las API keys viven solo en `.env`. Nunca imprimirlas ni registrarlas. Avisa si ves un secreto en el repo.
 - Commits pequeños y descriptivos en español, con la identidad de git ya configurada. No hagas push sin permiso.

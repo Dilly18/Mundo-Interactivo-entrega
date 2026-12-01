@@ -5,8 +5,9 @@ Simulación de un pueblo virtual donde viven agentes controlados por un LLM. Cad
 Proyecto final de *Introducción a Datos* (Ing. en Datos e Inteligencia Artificial).
 
 ## Estado
-**Fase 1 lista:** un día del pueblo corre por consola con un LLM falso (`mock`), sin internet ni API key.
-Todavía no hay LLM real, rumor, interfaz web ni análisis.
+- **Fase 1 lista:** un día del pueblo corre por consola con un LLM falso (`mock`), sin internet ni API key.
+- **Fase 2 en curso:** `GeminiClient` probado sin red; falta la primera corrida real.
+- Todavía no hay rumor, interfaz web ni análisis.
 
 ## Qué se mide (parte de datos)
 - Grafo de propagación del rumor (quién se lo contó a quién y en qué turno)
@@ -32,8 +33,12 @@ En macOS o Linux: `python3 -m venv .venv` y `.venv/bin/python` en los comandos.
 .\.venv\Scripts\python.exe -m backend.run --provider mock
 .\.venv\Scripts\python.exe -m backend.run --provider mock --agentes rosa,beto,tomas --semilla 7
 
-# Pruebas
+# Pruebas (no usan internet ni tu key)
 .\.venv\Scripts\python.exe -m pytest
+
+# Con Gemini: primero sigue docs/tutorial_gemini.md
+.\.venv\Scripts\python.exe -m backend.probar
+.\.venv\Scripts\python.exe -m backend.run --provider gemini --intercambios 1
 ```
 Cada corrida queda en `data/runs/<run_id>/` con `events.jsonl` y `config.json` (ver [docs/diseno.md](docs/diseno.md)).
 Para conservar una corrida final en git: `git add -f data/runs/<run_id>`.
@@ -50,7 +55,7 @@ tasks/      Pendientes y lecciones aprendidas
 ```
 
 ## Editar el pueblo
-Lugares y personajes viven en `data/town.json`. `credulidad` y `gusto_chisme` van de 0 a 10.
+Lugares y personajes viven en `data/town.json`. `credulidad`, `gusto_chisme` y `distorsion` van de 0 a 10.
 Después de editar, corre las pruebas: detectan ids mal escritos y relaciones faltantes.
 
 ## Equipo y roles
