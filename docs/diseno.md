@@ -10,11 +10,25 @@
 Un intercambio es un mensaje más su respuesta. `MAX_INTERCAMBIOS` va de 1 a 3.
 
 ## El rumor
-Quien presenta escribe la problemática (máximo 200 caracteres) y elige a quién plantarla. El pueblo no simula el suceso: solo existe como algo que alguien oyó. `rumor_prueba` es un ejemplo para pruebas. La simulación y el análisis deben funcionar con cualquier texto (se implementa en la Fase 3).
+Quien presenta escribe la problemática (máximo 200 caracteres) y elige a quién plantarla (`--rumor`, `--plantar`; si no elige, decide la semilla). El pueblo no simula el suceso: antes de las 08:00 el agente elegido recuerda «Oí decir: ...» con importancia 8. `rumor_prueba` es un ejemplo para pruebas. `--sin-rumor` corre un día de control.
+
+Los personajes saben quiénes viven en el pueblo y se les pide no inventar vecinos ni testigos. Pueden inventar otros chismes (deciden ellos), pero esos no cuentan en la medición.
+
+### El juez
+Al terminar cada tick, una llamada extra clasifica los mensajes de las conversaciones donde alguien ya conocía el rumor (en las demás nadie pudo contarlo y quedan en `false` sin gastar llamada). Para cada mensaje decide:
+- `sobre_rumor`: si cuenta, repite, comenta, pregunta, confirma o desmiente el rumor plantado.
+- `deformacion` (0-10): cuánto cambió respecto del original; `null` si solo lo comenta.
+- `cambios`: qué agregó, quitó o cambió.
+
+El juez no es un personaje y no influye en ellos: solo etiqueta. Por eso no se le pregunta al propio agente si habla del rumor plantado, ya que para eso habría que mostrarle el rumor aunque no lo hubiera oído. Quien recibe un mensaje con `sobre_rumor` pasa a conocer el rumor. Si el juez falla, los mensajes de ese tick quedan sin etiqueta (`null`), se registra un `error` con agente `juez` y la corrida sigue. Hay que validarlo contra los ~30 mensajes etiquetados a mano por el equipo.
+
+### Análisis
+`python -m analysis.rumor [carpeta]` (por defecto, la corrida más reciente) imprime el alcance, cuándo se enteró cada quien y de quién, y la deformación por generación (0 = quien lo recibió plantado). Deja en la carpeta de la corrida `rumor_mensajes.csv`, `rumor_propagacion.csv` y `rumor_grafo.png`. Además de la deformación del juez, calcula `similitud` (0-1, palabra por palabra con `difflib`), una medida objetiva que no depende del LLM.
 
 ## Llamadas al LLM
 Por día: una decisión por agente y tick (8 × 14 = 112) más las réplicas.
-Con 8 agentes el máximo ronda 390 llamadas con 3 intercambios y 170 con 1.
+Con rumor se suma como máximo una llamada del juez por tick (14).
+Con 8 agentes el máximo ronda 400 llamadas con 3 intercambios y 180 con 1.
 
 `LLMClient` (en `backend/llm/base.py`) se encarga de caché, límite por minuto, concurrencia, tope por corrida, reintentos con backoff y validación con pydantic. Cada proveedor solo implementa `_llamar`.
 
@@ -37,7 +51,7 @@ Se recuperan los 6 más recientes más los 6 de mayor puntaje (importancia + 3 p
 
 ## Rasgos
 `credulidad`, `gusto_chisme` y `distorsion` se describen en el prompt como inclinaciones (tramos 0-3, 4-6 y 7-10), junto con personalidad, meta y relaciones. El código no decide por el agente; en las Fases 2 y 5 hay que comprobar que los rasgos se noten en los datos.
-El `MockClient` solo usa `gusto_chisme` (frecuencia con que inicia conversación). Sus frases son de relleno.
+El `MockClient` solo usa `gusto_chisme` (frecuencia con que inicia conversación y con que repite el rumor si lo conoce). Sus frases son de relleno y su juez se guía por palabras en común.
 Como la distorsión se le pide al modelo, su efecto en el análisis es esperable por diseño: se mide cuánto lo refleja y cómo se acumula.
 
 ## Datos de una corrida
@@ -48,14 +62,15 @@ Como la distorsión se le pide al modelo, su efecto en el análisis es esperable
 | tipo | campos propios |
 |---|---|
 | `inicio` | `lugares`, `agentes` (id, nombre, lugar) |
+| `rumor` | `agente` (dónde se plantó), `texto`; solo si hay rumor |
 | `decision` | `agente`, `lugar`, `accion`, `destino`, `hablar_con`, `mensaje`, `pensamiento` |
-| `conversacion` | `lugar`, `conversacion_id`, `turno`, `emisor`, `receptor`, `texto`, `contiene_rumor`, `version_rumor` |
+| `conversacion` | `lugar`, `conversacion_id`, `turno`, `emisor`, `receptor`, `texto`, `contiene_rumor`, `version_rumor`, `sobre_rumor`, `deformacion`, `cambios` |
 | `movimiento` | `agente`, `origen`, `destino` |
 | `error` | `agente`, `detalle` |
 | `fin` | `estado` |
 
 Para analizar lo que se dijo usa solo `conversacion`: el `mensaje` de una `decision` es una intención que puede no haberse entregado.
 
-La Fase 3 añade `rumor_plantado` y `enterado`.
+`contiene_rumor` y `version_rumor` los marca el propio agente y abarcan cualquier chisme. La medida oficial es `sobre_rumor`, que pone el juez; vale `null` en días sin rumor y en corridas anteriores a la Fase 3.
 
 Con el mock, la misma semilla y el mismo `town.json` producen un `events.jsonl` idéntico.
