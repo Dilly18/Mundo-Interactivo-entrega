@@ -56,7 +56,12 @@ Ver `docs/resultados.md`. Mostrar en este orden:
 3. **Rasgos contra conducta:** gusto por el chisme contra veces que lo contó, y distorsión contra deformación.
 4. **Validación del juez:** acuerdo con las etiquetas del equipo (kappa).
 
-(Las cifras y las frases para decir se completan en `docs/resultados.md` cuando terminen las corridas.)
+Frases para decir (detalle y cifras en `docs/resultados.md`):
+- "Plantado en Tomás, medio pueblo lo supo en 1 hora; en Lupita, la escéptica, tardó 5 y casi no se habló de él."
+- "Don Chuy lo contó una sola vez, y fue el rumor más fiel: la historia se rompió cuando llegó a Tomás, que le agregó un asalto a mano armada." (Mostrar la tabla de la cadena.)
+- "El techo del alcance no lo pone el primero en oírlo: Don Anselmo y el Alcalde se encerraron en la iglesia a platicar entre ellos y nunca se enteraron."
+- "No es un teléfono descompuesto que empeora en cada paso: el cambio grande ocurre en el primer eslabón."
+- "Los rasgos se notan: distorsión contra deformación da ρ = 0.89. Pero es una corrida por condición: son indicios, no pruebas."
 
 ## 6. Límites y uso de IA (1.5 min) — Producción
 - Pocas corridas (una por condición): los resultados son indicios, no pruebas.
@@ -65,7 +70,7 @@ Ver `docs/resultados.md`. Mostrar en este orden:
 - Bitácora de IA (`docs/bitacora_ia.md`): qué pedimos, qué salió y qué corregimos nosotros.
 
 ## 7. Cierre (30 s) — Producción
-- Una frase con el hallazgo principal (de `docs/resultados.md`).
+- "Quién oye primero un rumor decide qué tan rápido corre y cuánto cambia; quién está aislado decide hasta dónde llega."
 - "¿Preguntas?"
 
 ## Preguntas probables
