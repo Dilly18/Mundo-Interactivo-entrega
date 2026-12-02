@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mundo Interactivo</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body data-modo="replay">
+  <header>
+    <h1>Mundo Interactivo</h1>
+    <nav role="tablist" aria-label="Modo">
+      <button id="tab-vivo" role="tab" aria-selected="false">En vivo</button>
+      <button id="tab-replay" role="tab" aria-selected="true">Repetir una corrida</button>
+    </nav>
+    <div id="hora" class="hora" aria-label="Hora del pueblo">08:00</div>
+  </header>
+
+  <main>
+    <section class="escenario">
+      <canvas id="lienzo" width="1008" height="720" aria-label="Mapa del pueblo"></canvas>
+      <div class="controles">
+        <label class="ancho solo-replay">Corrida <select id="corrida"></select></label>
+        <label class="ancho solo-replay">Hora <input id="tick" type="range" min="0" max="13" value="0"></label>
+        <button id="pausa" type="button">⏸ Pausa</button>
+        <label>Velocidad
+          <select id="velocidad">
+            <option value="0.5">0.5×</option><option value="1">1×</option>
+            <option value="2">2×</option><option value="4">4×</option>
+          </select>
+        </label>
+        <label class="casilla"><input type="checkbox" id="ver-pensamientos"> Ver lo que piensan</label>
+      </div>
+    </section>
+
+    <aside>
+      <form id="form-vivo" class="tarjeta formulario solo-vivo">
+        <h2>Plantar un rumor</h2>
+        <label>Rumor (lo escribe quien presenta)
+          <textarea id="rumor" maxlength="200" rows="2"></textarea>
+        </label>
+        <div class="fila">
+          <label>Plantarlo en
+            <select id="plantar"><option value="">Que decida la semilla</option></select>
+          </label>
+          <label>Modelo
+            <select id="proveedor">
+              <option value="mock">Simulado (sin internet)</option>
+              <option value="gemini">Gemini (gasta cuota)</option>
+            </select>
+          </label>
+        </div>
+        <div class="fila">
+          <label class="casilla"><input type="checkbox" id="sin-rumor"> Día de control sin rumor</label>
+          <button type="submit" class="principal">Empezar el día</button>
+        </div>
+      </form>
+      <section class="tarjeta">
+        <h2>El rumor</h2>
+        <p id="rumor-texto" class="rumor-texto"></p>
+        <p id="rumor-plantado" class="tenue"></p>
+        <p id="cuantos" class="cuantos"></p>
+        <ul id="quienes" class="quienes"></ul>
+      </section>
+      <section class="tarjeta conversacion-tarjeta">
+        <h2>Lo que se dice <span class="tenue">(lo más nuevo arriba)</span></h2>
+        <div id="conversacion" class="conversacion" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <footer>Gráficos: Tiny Town y Tiny Dungeon de Kenney (kenney.nl), licencia CC0.</footer>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
