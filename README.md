@@ -26,7 +26,9 @@ En macOS o Linux: `python3 -m venv .venv` y `.venv/bin/python` en los comandos.
 **Nunca subas el archivo `.env` al repositorio** y no pegues tu API key en chats ni capturas.
 
 ## Abrir la página (demo)
+En una terminal (PowerShell), primero entra a la carpeta del proyecto y luego abre la página:
 ```powershell
+cd C:\Users\<tu usuario>\mundo-interactivo   # o donde hayas descargado el proyecto
 .\.venv\Scripts\python.exe -m backend.server
 ```
 Se abre el navegador en <http://127.0.0.1:8000>. Para cerrar: Ctrl+C en la terminal.
