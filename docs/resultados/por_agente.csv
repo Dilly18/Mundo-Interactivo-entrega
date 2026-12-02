@@ -1,0 +1,33 @@
+﻿agente,lo_supo,hora,se_lo_dijo,generacion,veces_que_lo_conto,deformacion_media,id,credulidad,gusto_chisme,distorsion,condicion
+Doña Rosa,True,10:00,Marisol,1,3,9.67,rosa,6,9,5,marisol
+Don Chuy,False,,,,0,,chuy,3,1,1,marisol
+Lupita,True,12:00,,,2,9.00,lupita,2,5,0,marisol
+Beto,True,11:00,Tomás,2,1,10.00,beto,10,5,6,marisol
+Marisol,True,08:00,(plantado),0,9,9.78,marisol,4,8,7,marisol
+Don Anselmo,False,,,,0,,anselmo,5,4,4,marisol
+Tomás,True,09:00,Marisol,1,3,10.00,tomas,7,10,9,marisol
+Alcalde Ramírez,False,,,,0,,ramirez,1,6,8,marisol
+Doña Rosa,True,08:00,Tomás,1,11,9.18,rosa,6,9,5,tomas
+Don Chuy,True,09:00,Doña Rosa,2,1,,chuy,3,1,1,tomas
+Lupita,True,09:00,Tomás,1,8,9.50,lupita,2,5,0,tomas
+Beto,True,11:00,Doña Rosa,2,8,9.88,beto,10,5,6,tomas
+Marisol,False,,,,0,,marisol,4,8,7,tomas
+Don Anselmo,False,,,,0,,anselmo,5,4,4,tomas
+Tomás,True,08:00,(plantado),0,9,9.56,tomas,7,10,9,tomas
+Alcalde Ramírez,False,,,,0,,ramirez,1,6,8,tomas
+Doña Rosa,True,10:00,,,3,9.33,rosa,6,9,5,lupita
+Don Chuy,False,,,,0,,chuy,3,1,1,lupita
+Lupita,True,08:00,(plantado),0,3,6.00,lupita,2,5,0,lupita
+Beto,True,11:00,Doña Rosa,,2,10.00,beto,10,5,6,lupita
+Marisol,False,,,,0,,marisol,4,8,7,lupita
+Don Anselmo,False,,,,0,,anselmo,5,4,4,lupita
+Tomás,True,13:00,Lupita,1,1,10.00,tomas,7,10,9,lupita
+Alcalde Ramírez,False,,,,0,,ramirez,1,6,8,lupita
+Doña Rosa,True,09:00,Lupita,2,9,4.75,rosa,6,9,5,chuy
+Don Chuy,True,08:00,(plantado),0,1,0.00,chuy,3,1,1,chuy
+Lupita,True,08:00,Don Chuy,1,9,2.62,lupita,2,5,0,chuy
+Beto,True,11:00,Doña Rosa,3,6,6.33,beto,10,5,6,chuy
+Marisol,False,,,,0,,marisol,4,8,7,chuy
+Don Anselmo,False,,,,0,,anselmo,5,4,4,chuy
+Tomás,True,10:00,Doña Rosa,3,10,8.60,tomas,7,10,9,chuy
+Alcalde Ramírez,False,,,,0,,ramirez,1,6,8,chuy
