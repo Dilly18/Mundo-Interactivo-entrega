@@ -1,6 +1,7 @@
 pydantic>=2.7
 python-dotenv
 pytest
+httpx  # lo usa TestClient en las pruebas del servidor
 google-genai>=3.6
 anthropic
 fastapi
