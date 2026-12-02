@@ -1,7 +1,9 @@
 # Pendientes (demo: 7 de diciembre de 2026)
 
-## Para retomar (actualizado el 1-dic-2026, 22:30)
-- **Fase actual:** 4 terminada en código y unida a `main`; **falta el visto bueno** para el tag `fase-4`. Respaldos estables: tags `fase-2` y `fase-3`.
+## Para retomar (actualizado el 1-dic-2026, 22:45)
+- **Fase actual:** 4 terminada en código y unida a `main`. El usuario abrió la página y le pareció bien, pero **pidió revisarla con calma el 2-dic antes de aprobarla**. No poner el tag `fase-4` ni empezar la Fase 5 hasta ese visto bueno explícito.
+- **Primer paso de la siguiente sesión:** abrir la página con el usuario (`cd` a la carpeta del proyecto y luego `python -m backend.server`), recoger sus cambios, aplicarlos en `trabajo/fase-4` y pedir el visto bueno.
+- Respaldos estables: tags `fase-2` y `fase-3`.
 - **Rama:** `main`. La Fase 4 se hizo en `trabajo/fase-4`. Para la Fase 5, crear `trabajo/fase-5`.
 - **Página:** `python -m backend.server` (ver README). Para probarla sin ventana se usó Chrome headless controlado por DevTools (un script temporal, no está en el repo).
 - **Corrida de referencia con Gemini:** `data/runs/20261201-103205-gemini-s42` (guardada en git a propósito). Trae `events.jsonl`, las tablas del rumor y el grafo. Sirve para el replay de la Fase 4 sin gastar cuota.
