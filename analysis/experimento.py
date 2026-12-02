@@ -146,17 +146,21 @@ def _ejes(eje):
 
 def grafica_curvas(resultados: dict, ruta: Path) -> None:
     """Cuántos conocen el rumor a cada hora, una línea por condición."""
-    figura, eje = plt.subplots(figsize=(8, 4.6), dpi=150)
+    figura, eje = plt.subplots(figsize=(9, 4.6), dpi=150)
     horas = list(range(14))
+    finales: dict[int, list[str]] = {}
     for cond, r in resultados.items():
         eje.plot(horas, r["curva"], drawstyle="steps-post", color=COLOR.get(cond, TEXTO_SECUNDARIO), linewidth=2,
                  label=f"Plantado en {r['plantado_nombre']}")
-        eje.text(13.15, r["curva"][-1], r["plantado_nombre"], va="center", fontsize=9, color=TEXTO)
+        finales.setdefault(r["curva"][-1], []).append(r["plantado_nombre"])
+    # Las líneas que terminan en el mismo valor comparten una sola etiqueta.
+    for valor, nombres in finales.items():
+        eje.text(13.15, valor, ", ".join(nombres), va="center", fontsize=9, color=TEXTO)
     _ejes(eje)
     eje.set_xticks(horas, [f"{HORA_INICIO + h:02d}" for h in horas])
     eje.set_yticks(range(0, 9))
     eje.set_ylim(0, 8.4)
-    eje.set_xlim(0, 14.2)
+    eje.set_xlim(0, 16.6)
     eje.set_xlabel("Hora del día", color=TEXTO_SECUNDARIO, fontsize=9)
     eje.set_ylabel("Personajes que lo conocen", color=TEXTO_SECUNDARIO, fontsize=9)
     eje.set_title("¿Qué tan rápido se extiende el rumor según quién lo oye primero?", loc="left", fontsize=12, color=TEXTO)
