@@ -1,0 +1,14 @@
+{
+  "pregunta": "¿Importa quién oye primero el rumor? Mismo rumor, misma semilla y los 8 personajes; solo cambia en quién se planta. El día de control no tiene rumor.",
+  "rumor": "Se robaron la caja de la panadería y dicen que fue alguien del pueblo.",
+  "proveedor": "gemini",
+  "semilla": 42,
+  "intercambios": 1,
+  "corridas": {
+    "marisol": "20261201-103205-gemini-s42",
+    "tomas": "20261202-122918-gemini-s42",
+    "lupita": "20261202-124123-gemini-s42",
+    "chuy": "20261202-125224-gemini-s42",
+    "control": "20261202-130333-gemini-s42"
+  }
+}

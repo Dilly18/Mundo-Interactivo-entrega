@@ -1,0 +1,9 @@
+﻿agente,lo_supo,hora,se_lo_dijo,generacion,veces_que_lo_conto,deformacion_media
+Doña Rosa,True,08:00,Tomás,1,11,9.2
+Don Chuy,True,09:00,Doña Rosa,2,1,
+Lupita,True,09:00,Tomás,1,8,9.5
+Beto,True,11:00,Doña Rosa,2,8,9.9
+Marisol,False,,,,0,
+Don Anselmo,False,,,,0,
+Tomás,True,08:00,(plantado),0,9,9.6
+Alcalde Ramírez,False,,,,0,
