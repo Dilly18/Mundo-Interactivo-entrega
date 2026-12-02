@@ -6,9 +6,9 @@
   "intercambios": 1,
   "corridas": {
     "marisol": "20261201-103205-gemini-s42",
-    "tomas": null,
-    "lupita": null,
-    "chuy": null,
-    "control": null
+    "tomas": "20261202-122918-gemini-s42",
+    "lupita": "20261202-124123-gemini-s42",
+    "chuy": "20261202-125224-gemini-s42",
+    "control": "20261202-130333-gemini-s42"
   }
 }
