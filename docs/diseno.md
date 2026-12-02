@@ -58,6 +58,24 @@ Se recuperan los 6 más recientes más los 6 de mayor puntaje (importancia + 3 p
 El `MockClient` solo usa `gusto_chisme` (frecuencia con que inicia conversación y con que repite el rumor si lo conoce). Sus frases son de relleno y su juez se guía por palabras en común.
 Como la distorsión se le pide al modelo, su efecto en el análisis es esperable por diseño: se mide cuánto lo refleja y cómo se acumula.
 
+## Página (Fase 4)
+`python -m backend.server` levanta FastAPI en `127.0.0.1:8000` (solo esta computadora, porque la página puede gastar cuota).
+
+| Ruta | Qué hace |
+|---|---|
+| `/` y `/static/...` | La página (`frontend/`: `index.html`, `app.js`, `mapa.js`, `estilo.css`, `assets/`) |
+| `GET /api/pueblo` | Lugares, personajes y rumor de prueba |
+| `GET /api/corridas` | Corridas guardadas, de la más nueva a la más vieja |
+| `GET /api/corridas/{run_id}/eventos` | El `events.jsonl` de una corrida, como lista |
+| `GET /api/vivo` | Si hay una corrida en vivo |
+| `WS /ws/vivo` | Manda los eventos de la corrida en vivo. El mensaje `{"iniciar": {...}}` empieza una (una a la vez) |
+
+La consola y la página validan con la misma función (`preparar_corrida` en `backend/run.py`). La corrida en vivo sigue aunque se cierre la página; quien se conecta después recibe todo lo emitido. Además de los eventos de la corrida, el WebSocket manda `reinicio` y `aviso` (nivel `ok` o `error`).
+
+El frontend reproduce eventos en una cola con pausas por tipo (conversación 2.6 s a 1×); el replay y el modo en vivo usan el mismo reproductor. Para saltar a una hora aplica al instante todo lo anterior. Parámetros útiles en la URL: `?corrida=<run_id>&tick=5&velocidad=2&pausa=1` o `?modo=vivo`.
+
+Mapa: lienzo de 1008 × 720 (tiles de 16 px a escala 3); las coordenadas de `town.json` se desplazan 56 px hacia abajo. Edificios y adornos por id de lugar en `frontend/mapa.js` (un lugar nuevo usa una casa genérica). Sprites por id de personaje; uno nuevo toma uno libre. Si no cargan las imágenes, se dibujan figuras simples. Los textos de los agentes se muestran con `textContent`, nunca como HTML.
+
 ## Datos de una corrida
 `config.json`: `run_id`, fecha, semilla, proveedor, modelo, parámetros, personalidades, estado y estadísticas (llamadas, caché, errores, tokens y duración).
 

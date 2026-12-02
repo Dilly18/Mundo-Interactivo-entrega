@@ -7,8 +7,8 @@ Proyecto final de *Introducción a Datos* (Ing. en Datos e Inteligencia Artifici
 ## Estado
 - **Fase 1 lista:** un día del pueblo corre por consola con un LLM falso (`mock`), sin internet ni API key.
 - **Fase 2 lista:** días completos con Gemini y 8 agentes; repetir una corrida sale de caché sin gastar cuota.
-- **Fase 3 en curso:** rumor plantado, juez que clasifica y mide la deformación, grafo y tablas de propagación.
-- Todavía no hay interfaz web.
+- **Fase 3 lista:** rumor plantado, juez que clasifica y mide la deformación, grafo y tablas de propagación.
+- **Fase 4 en curso:** página con el pueblo en pixel art, en vivo y para repetir corridas guardadas.
 
 ## Qué se mide (parte de datos)
 - Grafo de propagación del rumor (quién se lo contó a quién y en qué turno)
@@ -25,7 +25,16 @@ En macOS o Linux: `python3 -m venv .venv` y `.venv/bin/python` en los comandos.
 
 **Nunca subas el archivo `.env` al repositorio** y no pegues tu API key en chats ni capturas.
 
-## Uso
+## Abrir la página (demo)
+```powershell
+.\.venv\Scripts\python.exe -m backend.server
+```
+Se abre el navegador en <http://127.0.0.1:8000>. Para cerrar: Ctrl+C en la terminal.
+- **En vivo:** quien presenta escribe el rumor, elige en quién plantarlo y pulsa *Empezar el día*. Con *Simulado* no gasta nada; con *Gemini* gasta cuota.
+- **Repetir una corrida:** elige una corrida guardada y muévete por las horas con la barra. Sirve de respaldo si falla internet.
+- La página solo se puede abrir desde esta computadora.
+
+## Uso por consola
 ```powershell
 # Un día con 3 agentes, mostrando lo que piensan
 .\.venv\Scripts\python.exe -m backend.run --provider mock --agentes 3 --pensamientos
@@ -55,7 +64,7 @@ Para conservar una corrida final en git: `git add -f data/runs/<run_id>`.
 ## Estructura
 ```
 backend/    Simulación, agentes, llamadas al LLM
-frontend/   Mapa 2D y panel en vivo (navegador)
+frontend/   Página: mapa en pixel art, en vivo y replay (sin librerías externas)
 data/       town.json (editable) y registros de las corridas
 analysis/   Grafo, métricas y gráficas del experimento
 docs/       Bitácora de uso de IA y diseño
@@ -74,6 +83,9 @@ Después de editar, corre las pruebas: detectan ids mal escritos y relaciones fa
 | Visual (mapa, sprites, interfaz) | |
 | Datos (registro, grafo, métricas, gráficas) | |
 | Producción y bitácora (personajes, pruebas, presentación) | |
+
+## Créditos
+Gráficos: [Tiny Town](https://kenney.nl/assets/tiny-town) y [Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon) de Kenney, licencia CC0 (dominio público). Las licencias están en `frontend/assets/`.
 
 ## Bitácora de IA
 Todo uso de IA se registra en `docs/bitacora_ia.md`: qué se pidió, a qué herramienta, qué salió y qué corregimos nosotros.

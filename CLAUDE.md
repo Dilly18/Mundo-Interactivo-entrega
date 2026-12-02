@@ -24,6 +24,7 @@ Lee `tasks/lessons.md` y `tasks/todo.md`. La sección "Para retomar" de `todo.md
 - Pruebas: `.\.venv\Scripts\python.exe -m pytest`
 - Corrida: `.\.venv\Scripts\python.exe -m backend.run --provider mock --agentes 3`
 - Con Gemini (gasta cuota): `.\.venv\Scripts\python.exe -m backend.run --intercambios 1 --pensamientos`
+- Página (demo): `.\.venv\Scripts\python.exe -m backend.server`
 - Análisis del rumor: `.\.venv\Scripts\python.exe -m analysis.rumor [carpeta]`
 - Diseño y formato de datos: `docs/diseno.md`
 - Si `.env` dice que hay key, compruébalo sin mostrarla (solo nombre y largo del valor): a veces no se guardó.
