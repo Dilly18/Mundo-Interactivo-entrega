@@ -1,13 +1,12 @@
 # Pendientes (demo: 7 de diciembre de 2026)
 
-## Para retomar (actualizado el 1-dic-2026, 22:45)
-- **Fase actual:** 4 terminada en código y unida a `main`. El usuario abrió la página y le pareció bien, pero **pidió revisarla con calma el 2-dic antes de aprobarla**. No poner el tag `fase-4` ni empezar la Fase 5 hasta ese visto bueno explícito.
-- **Primer paso de la siguiente sesión:** abrir la página con el usuario (`cd` a la carpeta del proyecto y luego `python -m backend.server`), recoger sus cambios, aplicarlos en `trabajo/fase-4` y pedir el visto bueno.
-- Respaldos estables: tags `fase-2` y `fase-3`.
-- **Rama:** `main`. La Fase 4 se hizo en `trabajo/fase-4`. Para la Fase 5, crear `trabajo/fase-5`.
+## Para retomar (actualizado el 2-dic-2026, 13:40)
+- **Fase actual:** 5 terminada en código y unida a `main`; **falta el visto bueno** para el tag `fase-5`. La Fase 4 se aprobó el 2-dic al pedir iniciar la 5 (tag `fase-4`).
+- **Respaldos estables:** tags `fase-2`, `fase-3` y `fase-4`. La Fase 5 se hizo en `trabajo/fase-5`.
+- **Entregables listos:** `docs/resultados.md` (+ `docs/resultados/`), `docs/guion.md`, `docs/Bitacora_Ingenieria_de_Prompts_Mundo_Interactivo.docx` (plantilla de la materia) y `docs/conversaciones/` (transcripciones exportadas).
+- **Siguiente paso:** visto bueno de la Fase 5; luego ensayo y corrida de respaldo. Pendientes del equipo abajo.
 - **Página:** `python -m backend.server` (ver README). Para probarla sin ventana se usó Chrome headless controlado por DevTools (un script temporal, no está en el repo).
 - **Corrida de referencia con Gemini:** `data/runs/20261201-103205-gemini-s42` (guardada en git a propósito). Trae `events.jsonl`, las tablas del rumor y el grafo. Sirve para el replay de la Fase 4 sin gastar cuota.
-- **Siguiente paso:** Fase 5 (experimento, tablas, README y guion), después del visto bueno de la Fase 4.
 - **Cuota:** un día completo con 8 agentes y rumor gasta unas 165 llamadas y ~18 min con `LLM_RPM=10`. Repetirlo sale de `data/cache/` (local, no está en git).
 
 ## Fases
@@ -28,13 +27,20 @@
   - [x] 70 pruebas pasan
   - [x] Corrida real: rumor plantado en Marisol, llegó a 5 de 8 en 4 horas, 18 mensajes, deformación media 9.7/10
   - [ ] Validar al juez con los ~30 mensajes etiquetados a mano (`rumor_mensajes.csv` de la corrida de referencia)
-- [ ] 4. Frontend en vivo y replay (código listo; falta el visto bueno)
+- [x] 4. Frontend en vivo y replay (aprobada el 2-dic, tag `fase-4`)
   - Aprobado: pixel art con paquetes CC0 de Kenney; si una imagen no carga, se dibujan círculos
   - [x] `backend/server.py`: página, API de corridas y WebSocket en vivo (se reanuda al recargar)
   - [x] Mapa con edificios, caminos, árboles, globos de diálogo, marca roja de quién conoce el rumor y tono nocturno
   - [x] Replay con barra de horas, pausa y velocidad; en vivo con rumor, a quién plantarlo y modelo
   - [x] 79 pruebas pasan (9 nuevas del servidor); probado en Chrome a 1366×768 y 1920×1080, sin imágenes y en vivo con mock y con Gemini desde caché (0 llamadas)
-- [ ] 5. Experimento, tablas, README y guion
+- [ ] 5. Experimento, tablas, README y guion (código y documentos listos; falta el visto bueno)
+  - [x] Experimento elegido por el usuario: mismo rumor plantado en Marisol, Tomás, Lupita y Don Chuy + control, capa gratuita
+  - [x] 4 corridas nuevas con Gemini (437 llamadas, 0 inválidas); manifiesto en `analysis/experimento.json`
+  - [x] `python -m analysis.experimento`: tablas, curvas, rasgos (Spearman), generaciones; hoja ciega y validación (kappa)
+  - [x] `docs/resultados.md`, `docs/guion.md` con frases de resultados, README actualizado
+  - [x] Bitácora de ingeniería de prompts (.docx) con prompts exactos y prueba de inyección (2 llamadas)
+  - [ ] Validación del juez: el equipo llena `docs/resultados/etiquetar.csv` y se corre `validar`
+  - [ ] Pendiente señalado en la bitácora: filtro de insultos y personas reales para el rumor (solo hay límite de 200 caracteres)
 - [ ] Ensayo y corrida de respaldo
 
 ## Observaciones para la Fase 5
@@ -49,4 +55,5 @@
 - [ ] Antes de Fase 4/5: activar facturación en un proyecto de Gemini
 - [ ] Llenar la columna "Quién" de la bitácora
 - [ ] Agregar a los compañeros como colaboradores en GitHub (listo salvo uno, que se agrega después)
-- [ ] Etiquetar a mano ~30 mensajes (Fase 3/5)
+- [ ] Etiquetar a mano los 30 mensajes de `docs/resultados/etiquetar.csv` (instrucciones en `docs/resultados.md`)
+- [ ] Bitácora .docx: poner nombres y matrículas, el enlace del chat de ideación y dar acceso al profesor al repo
