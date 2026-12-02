@@ -8,7 +8,13 @@ Proyecto final de *Introducción a Datos* (Ing. en Datos e Inteligencia Artifici
 - **Fase 1 lista:** un día del pueblo corre por consola con un LLM falso (`mock`), sin internet ni API key.
 - **Fase 2 lista:** días completos con Gemini y 8 agentes; repetir una corrida sale de caché sin gastar cuota.
 - **Fase 3 lista:** rumor plantado, juez que clasifica y mide la deformación, grafo y tablas de propagación.
-- **Fase 4 en curso:** página con el pueblo en pixel art, en vivo y para repetir corridas guardadas.
+- **Fase 4 lista:** página con el pueblo en pixel art, en vivo y para repetir corridas guardadas.
+- **Fase 5 en revisión:** experimento (¿importa quién oye primero el rumor?), resultados, guion y bitácora de prompts.
+
+## Resultados
+Ver [docs/resultados.md](docs/resultados.md). En corto: quién oye primero el rumor decide qué tan rápido corre (1 hora plantado en Tomás, 5 en Lupita) y cuánto cambia (deformación 5.5 plantado en Don Chuy contra 9.7 en Marisol). El techo del alcance lo pone el par que se aísla en la iglesia. Una corrida por condición: son indicios, no pruebas.
+
+Otros documentos: [guion de la presentación](docs/guion.md) y [bitácora de ingeniería de prompts](docs/Bitacora_Ingenieria_de_Prompts_Mundo_Interactivo.docx).
 
 ## Qué se mide (parte de datos)
 - Grafo de propagación del rumor (quién se lo contó a quién y en qué turno)
@@ -52,6 +58,9 @@ Se abre el navegador en <http://127.0.0.1:8000>. Para cerrar: Ctrl+C en la termi
 
 # Analizar el rumor de la corrida más reciente: tablas CSV y grafo PNG en su carpeta
 .\.venv\Scripts\python.exe -m analysis.rumor
+
+# Experimento: tablas y gráficas en docs/resultados/ a partir de analysis/experimento.json
+.\.venv\Scripts\python.exe -m analysis.experimento
 
 # Pruebas (no usan internet ni tu key)
 .\.venv\Scripts\python.exe -m pytest
