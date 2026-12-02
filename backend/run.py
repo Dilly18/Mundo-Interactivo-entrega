@@ -52,6 +52,28 @@ async def ejecutar_corrida(
     return registro
 
 
+def preparar_corrida(
+    proveedor: str | None = None, agentes: str | None = None, semilla: int | None = None,
+    intercambios: int | None = None, max_llamadas: int | None = None, rumor: str | None = None,
+    plantar: str | None = None, sin_rumor: bool = False,
+) -> tuple[Config, Pueblo, list[Personaje], LLMClient]:
+    """Valida los parámetros (consola o página) y arma config, pueblo, personajes y cliente.
+
+    Lanza ValueError con un mensaje para el usuario si algo no es válido.
+    """
+    pueblo = cargar_pueblo(RUTA_PUEBLO)
+    if sin_rumor and (rumor or plantar):
+        raise ValueError("--sin-rumor no se combina con --rumor ni --plantar")
+    config = cargar_config(
+        proveedor=proveedor, semilla=semilla, max_intercambios=intercambios, max_llamadas=max_llamadas,
+        plantar=plantar or None, rumor=None if sin_rumor else ((rumor or "").strip() or pueblo.rumor_prueba),
+    )
+    personajes = pueblo.elegir_personajes(agentes)
+    if config.rumor:
+        elegir_plantado(config, [p.id for p in personajes])
+    return config, pueblo, personajes, crear_cliente(config)
+
+
 def estimar_llamadas(ticks: int, agentes: int, intercambios: int, con_rumor: bool = False) -> int:
     """Máximo de llamadas sin reintentos: decisiones, réplicas con todos en parejas y un juicio por tick."""
     return ticks * (agentes + agentes // 2 * (2 * intercambios - 1) + con_rumor)
@@ -108,18 +130,10 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     load_dotenv(RAIZ / ".env")
     try:
-        pueblo = cargar_pueblo(RUTA_PUEBLO)
-        if args.sin_rumor and (args.rumor or args.plantar):
-            raise ValueError("--sin-rumor no se combina con --rumor ni --plantar")
-        config = cargar_config(
-            proveedor=args.provider, semilla=args.semilla, max_intercambios=args.intercambios,
-            max_llamadas=args.max_llamadas, plantar=args.plantar,
-            rumor=None if args.sin_rumor else (args.rumor or pueblo.rumor_prueba).strip(),
+        config, pueblo, personajes, llm = preparar_corrida(
+            proveedor=args.provider, agentes=args.agentes, semilla=args.semilla, intercambios=args.intercambios,
+            max_llamadas=args.max_llamadas, rumor=args.rumor, plantar=args.plantar, sin_rumor=args.sin_rumor,
         )
-        personajes = pueblo.elegir_personajes(args.agentes)
-        if config.rumor:
-            elegir_plantado(config, [p.id for p in personajes])
-        llm = crear_cliente(config)
     except ValueError as error:
         print(f"Error de configuración: {error}", file=sys.stderr)
         return 2
