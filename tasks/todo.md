@@ -34,17 +34,19 @@
   - [x] Replay con barra de horas, pausa y velocidad; en vivo con rumor, a quién plantarlo y modelo
   - [x] 79 pruebas pasan (9 nuevas del servidor); probado en Chrome a 1366×768 y 1920×1080, sin imágenes y en vivo con mock y con Gemini desde caché (0 llamadas)
 - [ ] 5. Experimento, tablas, README y guion (código y documentos listos; falta el visto bueno)
-  - [x] Experimento elegido por el usuario: mismo rumor plantado en Marisol, Tomás, Lupita y Don Chuy + control, capa gratuita
+  - [x] Experimento elegido por el equipo: mismo rumor plantado en Marisol, Tomás, Lupita y Don Chuy + control, capa gratuita
   - [x] 4 corridas nuevas con Gemini (437 llamadas, 0 inválidas); manifiesto en `analysis/experimento.json`
   - [x] `python -m analysis.experimento`: tablas, curvas, rasgos (Spearman), generaciones; hoja ciega y validación (kappa)
   - [x] `docs/resultados.md`, `docs/guion.md` con frases de resultados, README actualizado
   - [x] Bitácora de ingeniería de prompts (.docx) con prompts exactos y prueba de inyección (2 llamadas)
   - [ ] Validación del juez: el equipo llena `docs/resultados/etiquetar.csv` y se corre `validar`
-  - [ ] Pendiente señalado en la bitácora: filtro de insultos y personas reales para el rumor (solo hay límite de 200 caracteres)
+  - [x] Filtro del rumor (groserías y personas reales) en `backend/filtro.py`; listas en `data/filtro.json` y `data/filtro_local.json`
+  - [x] Bitácora .docx: prompts originales exactos + versión técnica marcada como reescritura (no se presentan reescrituras como originales)
+  - [x] Copia pública para el profesor: github.com/Dilly18/Mundo-Interactivo-entrega (correo de los commits cambiado al anónimo de GitHub)
 - [ ] Ensayo y corrida de respaldo
 
 ## Observaciones para la Fase 5
-- **Demo en vivo con Gemini:** a 10 llamadas por minuto un día tarda ~18 min. Con facturación (más RPM) debería bajar a 1-2 min: medirlo en el ensayo. Respaldo: repetir la corrida de referencia, o correr en vivo con el rumor de prueba, que sale de la caché al instante en la computadora que la generó.
+- **Demo en vivo con Gemini (capa gratuita, decisión del 2-dic):** a 10 llamadas por minuto un día tarda 10-15 min, así que el guion arranca la corrida en el bloque 1 y la muestra en el bloque 4. Medirlo en el ensayo. Respaldo: repetir la corrida de referencia, o correr en vivo con el rumor de prueba, que sale de la caché al instante en la computadora que la generó.
 - Doña Rosa inventa un chisme sobre "algo raro en la plaza" a las 08:00 en las dos corridas reales. En la de la Fase 3, Tomás lo volvió un ovni y Marisol lo fusionó con el robo plantado. Es buen material para la demo, pero contamina la medición: considerar un día de control (`--sin-rumor`) para comparar.
 - El juez distingue mal cuando las historias ya se fusionaron (cuenta mensajes que solo hablan de naves) y a veces pone deformación a mensajes que solo niegan. La `similitud` (sin LLM) sirve de contraste.
 - Don Anselmo y el Alcalde casi no hablan con el resto; Doña Rosa y Lupita casi no salen de la panadería por platicar.
@@ -52,8 +54,10 @@
 
 ## Equipo
 - [ ] Seguir `docs/tutorial_gemini.md` (key en `.env` y límites)
-- [ ] Antes de Fase 4/5: activar facturación en un proyecto de Gemini
+- [x] Decisión del 2-dic: no se activa facturación; todo el proyecto y la demo usan la capa gratuita de Gemini
+- [ ] Revisar en AI Studio el RPM real de Gemini 3.5 Flash-Lite; si es mayor que 10, subir `LLM_RPM` para que la demo vaya más rápido
+- [ ] Agregar a `data/filtro_local.json` (solo local, git lo ignora) los nombres y apellidos de los compañeros del salón antes de la demo; el del profesor ya está
 - [ ] Llenar la columna "Quién" de la bitácora
 - [ ] Agregar a los compañeros como colaboradores en GitHub (listo salvo uno, que se agrega después)
 - [ ] Etiquetar a mano los 30 mensajes de `docs/resultados/etiquetar.csv` (instrucciones en `docs/resultados.md`)
-- [ ] Bitácora .docx: poner nombres y matrículas, el enlace del chat de ideación y dar acceso al profesor al repo
+- [ ] Bitácora .docx: poner nombres y matrículas y el enlace del chat de ideación
