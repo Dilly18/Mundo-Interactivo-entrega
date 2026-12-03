@@ -10,3 +10,4 @@ websockets
 pandas
 networkx
 matplotlib
+python-docx  # solo para generar la bitácora de prompts (tools/bitacora)

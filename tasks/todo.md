@@ -1,10 +1,12 @@
 # Pendientes (demo: 7 de diciembre de 2026)
 
-## Para retomar (actualizado el 2-dic-2026, 13:40)
-- **Fase actual:** 5 terminada en código y unida a `main`; **falta el visto bueno** para el tag `fase-5`. La Fase 4 se aprobó el 2-dic al pedir iniciar la 5 (tag `fase-4`).
-- **Respaldos estables:** tags `fase-2`, `fase-3` y `fase-4`. La Fase 5 se hizo en `trabajo/fase-5`.
-- **Entregables listos:** `docs/resultados.md` (+ `docs/resultados/`), `docs/guion.md`, `docs/Bitacora_Ingenieria_de_Prompts_Mundo_Interactivo.docx` (plantilla de la materia) y `docs/conversaciones/` (transcripciones exportadas).
-- **Siguiente paso:** visto bueno de la Fase 5; luego ensayo y corrida de respaldo. Pendientes del equipo abajo.
+## Para retomar (actualizado el 2-dic-2026, 14:30)
+- **Fase actual:** 5 terminada y unida a `main`; **falta el visto bueno** para el tag `fase-5`. Respaldos: tags `fase-2`, `fase-3`, `fase-4`.
+- **Dos repositorios:** `origin` (privado, Dilly18/Mundo-Interactivo, donde se trabaja) y la copia pública para el profesor (Dilly18/Mundo-Interactivo-entrega). Después de subir cambios a `main`, actualizar la copia con `bash tools/publicar_entrega.sh` (anonimiza el correo de los commits).
+- **Entregables:** `docs/resultados.md` (+ `docs/resultados/`), `docs/guion.md`, la bitácora .docx y `docs/conversaciones/`.
+- **Bitácora .docx:** se genera con `python tools/bitacora/generar.py` desde la plantilla y los insumos de `tools/bitacora/insumos/`. Los datos del equipo van en `tools/bitacora/datos_equipo.json` (vacío hasta que el equipo los pase). Nunca reescribir los prompts originales: las versiones técnicas van marcadas como reescritura.
+- **Gemini:** solo capa gratuita (decisión del 2-dic). La demo arranca la corrida en el bloque 1 del guion.
+- **Siguiente paso:** visto bueno de la Fase 5 y los datos del equipo para la bitácora; luego ensayo y corrida de respaldo.
 - **Página:** `python -m backend.server` (ver README). Para probarla sin ventana se usó Chrome headless controlado por DevTools (un script temporal, no está en el repo).
 - **Corrida de referencia con Gemini:** `data/runs/20261201-103205-gemini-s42` (guardada en git a propósito). Trae `events.jsonl`, las tablas del rumor y el grafo. Sirve para el replay de la Fase 4 sin gastar cuota.
 - **Cuota:** un día completo con 8 agentes y rumor gasta unas 165 llamadas y ~18 min con `LLM_RPM=10`. Repetirlo sale de `data/cache/` (local, no está en git).
