@@ -18,6 +18,8 @@ Lee `tasks/lessons.md` y `tasks/todo.md`. La sección "Para retomar" de `todo.md
 - Remoto: `origin` = github.com/Dilly18/Mundo-Interactivo (privado).
 - Push permitido sin preguntar después de cada commit (autorizado el 1-dic-2026).
 - Cambios importantes (prompts, esquemas, simulación, frontend) en una rama propia (`trabajo/fase-N`) hasta que pasen las pruebas; luego merge a `main`.
+- Copia pública para el profesor: `entrega` = github.com/Dilly18/Mundo-Interactivo-entrega. Se actualiza con `tools/publicar_entrega.sh`, que reescribe el correo de los commits al anónimo de GitHub. Nunca empujar `origin` directo a la copia.
+- No presentar prompts reescritos como si fueran los originales: en la bitácora va el texto exacto y, si se quiere, una versión técnica marcada como reescritura.
 - Al cerrar cada fase (con visto bueno), tag anotado `fase-N` como respaldo estable. La rama vieja `fase-3` comparte nombre con su tag: súbelo con `git push origin refs/tags/fase-3`. Nunca force push ni borrar ramas o tags de respaldo.
 
 ## Comandos

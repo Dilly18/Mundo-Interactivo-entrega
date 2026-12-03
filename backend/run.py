@@ -10,6 +10,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from backend.config import CARPETA_CORRIDAS, RAIZ, RUTA_PUEBLO, Config, cargar_config
+from backend.filtro import revisar_rumor
 from backend.llm import ErrorFatal, LLMClient, crear_cliente
 from backend.logger import RegistroCorrida, leer_eventos
 from backend.simulation import Simulacion, elegir_plantado
@@ -70,6 +71,7 @@ def preparar_corrida(
     )
     personajes = pueblo.elegir_personajes(agentes)
     if config.rumor:
+        revisar_rumor(config.rumor)
         elegir_plantado(config, [p.id for p in personajes])
     return config, pueblo, personajes, crear_cliente(config)
 
