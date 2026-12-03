@@ -1,0 +1,76 @@
+<pasted_content id="5be3">
+Eres el ingeniero principal de un proyecto universitario en equipo (4 personas) para la materia "Introducción a Datos" de Ingeniería en Datos e Inteligencia Artificial. El repositorio se llama "Mundo Interactivo". Tenemos 8 días, así que el alcance debe ser realista y la demo no debe fallar.
+
+ANTES DE ESCRIBIR CÓDIGO: entra en modo plan, revisa el contenido actual del repo (puede estar vacío o ya tener archivos; no sobrescribas nada sin avisarme) y propón un plan por fases. Espera mi aprobación del plan. Si algo es ambiguo, hazme preguntas antes de decidir.
+
+## Qué estamos construyendo
+Un pueblo virtual simulado donde viven 8 agentes controlados por un LLM. Cada agente tiene personalidad, memoria y metas; se mueven entre lugares, conversan y toman decisiones solos. En la demo, el salón escribe un RUMOR, lo plantamos en un agente y todos ven en vivo cómo se propaga y se deforma. Después analizamos los datos (grafo de propagación, índice de deformación, comparación entre personalidades).
+
+La asignatura exige demostrar uso de IA y tener una parte de datos real, así que la parte de análisis es tan importante como la simulación.
+
+## Reglas generales
+- Nombre del proyecto: "Mundo Interactivo". Si algún archivo (README, etc.) dice "Pueblo de Agentes de IA", corrígelo a "Mundo Interactivo".
+- Backend en Python 3.11+, frontend web simple (HTML + JavaScript con canvas, sin frameworks pesados). Backend con FastAPI y WebSocket.
+- Proveedor de LLM intercambiable con una sola variable en .env (LLM_PROVIDER = gemini | anthropic | mock). Implementa una interfaz común (clase base LLMClient) con GeminiClient, AnthropicClient y MockClient. Usamos primero Gemini (capa gratuita de Google AI Studio, con límites estrictos por minuto) y quizá Claude para las corridas finales.
+- MockClient devuelve respuestas deterministas válidas para poder probar toda la simulación sin gastar API ni depender de internet.
+- Control de costos y límites: limitador de tasa con reintentos y backoff exponencial, tope máximo de llamadas por corrida (configurable) y caché de respuestas por hash del prompt para poder repetir corridas.
+- Salida estructurada: pide JSON al modelo, valida con pydantic y reintenta si es inválido. Nunca confíes en texto libre.
+- Seguridad: la API key solo vive en .env, que debe estar en .gitignore desde el primer commit. Hay un .env.example sin valores. Nunca imprimas ni registres keys. Si ves algún secreto en el repo, avísame.
+- El pueblo es ficticio. Lo que el usuario escriba como rumor se limita a 200 caracteres y pasa un filtro básico (sin insultos ni personas reales).
+- Git: usa la identidad de git ya configurada en mi máquina; no inventes nombres ni correos. Commits pequeños y descriptivos en español.
+- Mantén lo simple: cambios mínimos, sin sobreingeniería, causa raíz en lugar de parches. Docstrings breves en español.
+- Registra en docs/bitacora_ia.md cada paso relevante donde se usó IA (fecha, herramienta, qué se pidió, qué salió, qué se corrigió). Si te corrijo algo, anota la lección en tasks/lessons.md para no repetir el error. Revisa ese archivo al inicio de cada sesión.
+
+## Estructura del repo
+backend/ (simulación, agentes, LLM), frontend/ (mapa y panel en vivo), data/ (town.json y corridas en data/runs/), analysis/ (grafo, métricas, gráficas), docs/ (bitácora y diseño). Si el repo ya trae esta estructura, úsala; si no, créala.
+
+## Mundo (datos en data/town.json, editable por el equipo)
+8 lugares: Plaza, Panadería, Cantina, Escuela, Iglesia, Taller, Mercado, Ayuntamiento.
+
+8 personajes (BORRADOR escrito por Claude; el equipo de 4 los debe revisar y aprobar antes de la Fase 2):
+1. Doña Rosa, panadera: chismosa, cálida, conoce a todos.
+2. Don Chuy, cantinero: discreto, escéptico.
+3. Lupita, maestra: racional, verifica antes de creer.
+4. Beto, mecánico: ingenuo, crédulo, leal a Doña Rosa.
+5. Marisol, reportera del boletín del pueblo: curiosa, ambiciosa.
+6. Don Anselmo, sacerdote: moralista, cuida la reputación de todos.
+7. Tomás, universitario de 19 años: inquieto, comparte todo.
+8. Alcalde Ramírez: cuida su imagen, manipula la información.
+
+Cada uno con: nombre, oficio, personalidad (con rasgos numéricos que sí influyan en cómo propaga o frena rumores, p. ej. credulidad 0-10 y gusto por el chisme 0-10), relaciones con los demás y un horario base.
+
+Rumor de prueba: "Se robaron la caja de la panadería y dicen que fue alguien del pueblo."
+
+## Simulación
+- Tiempo por ticks: 1 tick = 1 hora del pueblo, día de 8:00 a 22:00.
+- En cada tick, cada agente recibe: su perfil, sus memorias relevantes, su ubicación, quién está ahí y la hora. Responde en JSON: {accion, destino, hablar_con, mensaje, pensamiento}.
+- Si dos o más agentes coinciden en un lugar, pueden conversar hasta 3 intercambios por tick. Todo lo dicho y escuchado entra a la memoria de los participantes.
+- Memoria: lista de observaciones con tick, texto e importancia (1-10). Recuperación simple: las más recientes más las de mayor importancia o que compartan palabras clave con la situación actual. Una reflexión (resumen de memorias) cada cierto número de ticks puede ir en la Fase 5.
+- Para ahorrar llamadas: los agentes de un mismo tick se llaman en paralelo con un límite de concurrencia configurable.
+
+## Registro de datos (crítico para el análisis)
+Cada corrida guarda en data/runs/<run_id>/ un events.jsonl y un config.json (semilla, proveedor, modelo, personalidades). Cada evento de conversación registra: tick, lugar, emisor, receptor, texto y si el mensaje contiene el rumor (contiene_rumor: true/false) con la versión del rumor tal como se dijo. Cada agente que "se entera" del rumor queda registrado con quién se lo contó y en qué tick.
+
+## Frontend
+Una sola página: mapa 2D con los 8 lugares, agentes como círculos con nombre, globos de diálogo, feed lateral de conversaciones, reloj del pueblo, control de velocidad, campo para escribir y plantar un rumor en un agente elegido, y un modo REPLAY que reproduce un events.jsonl grabado (respaldo si falla la API durante la demo).
+
+## Análisis (carpeta analysis/)
+Script o notebook que, dada una corrida: construya el grafo de propagación con networkx, calcule velocidad y alcance, y puntúe de 0 a 10 la deformación de cada versión del rumor respecto al original (puntuación hecha por un LLM en lote, con caché). Gráficas con matplotlib. Después, una comparación entre al menos 5 corridas variando personalidades (p. ej. todos escépticos vs. todos chismosos) y una tabla resumen.
+
+## Fases (detente al final de cada una, muéstrame evidencia y espera mi visto bueno)
+
+Fase 1 — Núcleo con MockClient: estructura del proyecto, LLMClient + MockClient, town.json, 3 agentes moviéndose y conversando por consola durante un día completo, logging a events.jsonl. Prueba: un comando corre un día sin errores y produce un events.jsonl válido. Incluye pruebas automáticas (pytest) del esquema JSON y de la memoria.
+
+PUNTO DE CONTROL OBLIGATORIO ANTES DE LA FASE 2: los personajes de town.json son un borrador. Al terminar la Fase 1, detente y no avances hasta que el equipo los apruebe. Muéstrame los 8 personajes en una tabla legible (nombre, oficio, personalidad, credulidad, gusto por el chisme, relaciones principales). Revisa tú mismo que sean lo bastante distintos entre sí y tengan carácter marcado, porque de eso depende que la demo se vea bien. Si ves personajes parecidos o planos, propón ajustes concretos. Espera a que yo confirme que los 4 integrantes los revisaron y a que te diga qué cambiar. Solo entonces empieza la Fase 2.
+
+Fase 2 — LLM real: GeminiClient con validación, reintentos, límite de tasa y caché. Sube a los 8 agentes. Prueba: una corrida real de un día dentro de los límites de la capa gratuita, reportando número de llamadas y tiempo.
+
+Fase 3 — Rumor y datos: inyección del rumor, detección de propagación, grafo y métrica de deformación. Prueba: una corrida con rumor produce el grafo y una gráfica.
+
+Fase 4 — Frontend en vivo y modo replay, con WebSocket. Prueba: abrir el navegador, ver la simulación y plantar un rumor.
+
+Fase 5 — Experimento y pulido: 5 corridas comparativas, tablas y gráficas finales, AnthropicClient opcional, reflexiones de los agentes si hay tiempo, README actualizado y guion de la demo.
+
+## Definición de terminado de cada fase
+No marques una fase como completa sin demostrarlo: corre las pruebas, ejecuta la simulación, revisa los logs y muéstrame la salida. Antes de presentarme algo, pregúntate si un ingeniero senior
+</pasted_content id="5be3">

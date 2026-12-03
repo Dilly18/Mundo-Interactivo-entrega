@@ -1,0 +1,6 @@
+{
+  "_nota": "Datos que pone el equipo. Integrantes: una entrada por persona, con el formato Nombre completo - matrícula. Después de editar, correr: python tools/bitacora/generar.py (con el python de .venv).",
+  "fecha": "2 de diciembre de 2026",
+  "integrantes": [],
+  "enlace_chat_ideacion": ""
+}
