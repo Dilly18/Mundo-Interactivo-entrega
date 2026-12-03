@@ -23,3 +23,6 @@ data/tmp/
 data/runs/
 data/cache/
 .pytest_cache/
+
+# Nombres de personas del salón para el filtro del rumor (no se publican)
+data/filtro_local.json
