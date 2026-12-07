@@ -27,7 +27,7 @@ Lee `tasks/lessons.md` y `tasks/todo.md`. La sección "Para retomar" de `todo.md
 - Corrida: `.\.venv\Scripts\python.exe -m backend.run --provider mock --agentes 3`
 - Con Gemini (gasta cuota): `.\.venv\Scripts\python.exe -m backend.run --intercambios 1 --pensamientos`
 - Página (demo): `.\.venv\Scripts\python.exe -m backend.server`
-- Bitácora de prompts (.docx): `.\.venv\Scripts\python.exe tools/bitacora/generar.py` (datos del equipo en `tools/bitacora/datos_equipo.json`)
+- Bitácora de prompts (.docx): `.\.venv\Scripts\python.exe tools/bitacora/generar.py` (Classroom, con nombres; con `--publica`, la de `docs/`. Nombres solo en `datos_equipo.local.json`)
 - Copia pública: `bash tools/publicar_entrega.sh`
 - Análisis del rumor: `.\.venv\Scripts\python.exe -m analysis.rumor [carpeta]`
 - Diseño y formato de datos: `docs/diseno.md`

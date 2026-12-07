@@ -26,3 +26,7 @@ data/cache/
 
 # Nombres de personas del salón para el filtro del rumor (no se publican)
 data/filtro_local.json
+
+# Bitácora con los nombres del equipo, para Classroom (no se publica)
+tools/bitacora/datos_equipo.local.json
+classroom/

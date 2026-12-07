@@ -1,12 +1,13 @@
 # Pendientes (demo: 7 de diciembre de 2026)
 
-## Para retomar (actualizado el 2-dic-2026, 14:30)
-- **Fase actual:** 5 terminada y unida a `main`; **falta el visto bueno** para el tag `fase-5`. Respaldos: tags `fase-2`, `fase-3`, `fase-4`.
+## Para retomar (actualizado el 6-dic-2026)
+- **Fase actual:** 5 aprobada el 6-dic (tag `fase-5`). Respaldos: tags `fase-2` a `fase-5`. Solo falta el ensayo y entregar.
+- **Para Classroom:** subir `classroom/Bitacora_...docx` (lleva los nombres; es local y no se publica). La de `docs/` es la pública, sin nombres.
 - **Dos repositorios:** `origin` (privado, Dilly18/Mundo-Interactivo, donde se trabaja) y la copia pública para el profesor (Dilly18/Mundo-Interactivo-entrega). Después de subir cambios a `main`, actualizar la copia con `bash tools/publicar_entrega.sh` (anonimiza el correo de los commits).
 - **Entregables:** `docs/resultados.md` (+ `docs/resultados/`), `docs/guion.md`, la bitácora .docx y `docs/conversaciones/`.
-- **Bitácora .docx:** se genera con `python tools/bitacora/generar.py` desde la plantilla y los insumos de `tools/bitacora/insumos/`. Los datos del equipo van en `tools/bitacora/datos_equipo.json` (vacío hasta que el equipo los pase). Nunca reescribir los prompts originales: las versiones técnicas van marcadas como reescritura.
+- **Bitácora .docx:** se genera con `python tools/bitacora/generar.py` desde la plantilla y los insumos de `tools/bitacora/insumos/`. Fecha y enlace en `tools/bitacora/datos_equipo.json`; nombres en `datos_equipo.local.json` (git lo ignora). Correr sin argumentos (Classroom) y con `--publica` (docs/). Nunca reescribir los prompts originales: las versiones técnicas van marcadas como reescritura.
 - **Gemini:** solo capa gratuita (decisión del 2-dic). La demo arranca la corrida en el bloque 1 del guion.
-- **Siguiente paso:** visto bueno de la Fase 5 y los datos del equipo para la bitácora; luego ensayo y corrida de respaldo.
+- **Siguiente paso:** ensayo, subir la bitácora a Classroom y, si hay tiempo, las 30 etiquetas (si no, quitar la validación a mano del guion, bloques 5, 6 y preguntas).
 - **Página:** `python -m backend.server` (ver README). Para probarla sin ventana se usó Chrome headless controlado por DevTools (un script temporal, no está en el repo).
 - **Corrida de referencia con Gemini:** `data/runs/20261201-103205-gemini-s42` (guardada en git a propósito). Trae `events.jsonl`, las tablas del rumor y el grafo. Sirve para el replay de la Fase 4 sin gastar cuota.
 - **Cuota:** un día completo con 8 agentes y rumor gasta unas 165 llamadas y ~18 min con `LLM_RPM=10`. Repetirlo sale de `data/cache/` (local, no está en git).
@@ -35,7 +36,7 @@
   - [x] Mapa con edificios, caminos, árboles, globos de diálogo, marca roja de quién conoce el rumor y tono nocturno
   - [x] Replay con barra de horas, pausa y velocidad; en vivo con rumor, a quién plantarlo y modelo
   - [x] 79 pruebas pasan (9 nuevas del servidor); probado en Chrome a 1366×768 y 1920×1080, sin imágenes y en vivo con mock y con Gemini desde caché (0 llamadas)
-- [ ] 5. Experimento, tablas, README y guion (código y documentos listos; falta el visto bueno)
+- [x] 5. Experimento, tablas, README y guion (aprobada el 6-dic, tag `fase-5`)
   - [x] Experimento elegido por el equipo: mismo rumor plantado en Marisol, Tomás, Lupita y Don Chuy + control, capa gratuita
   - [x] 4 corridas nuevas con Gemini (437 llamadas, 0 inválidas); manifiesto en `analysis/experimento.json`
   - [x] `python -m analysis.experimento`: tablas, curvas, rasgos (Spearman), generaciones; hoja ciega y validación (kappa)
@@ -62,4 +63,4 @@
 - [ ] Llenar la columna "Quién" de la bitácora
 - [ ] Agregar a los compañeros como colaboradores en GitHub (listo salvo uno, que se agrega después)
 - [ ] Etiquetar a mano los 30 mensajes de `docs/resultados/etiquetar.csv` (instrucciones en `docs/resultados.md`)
-- [ ] Bitácora .docx: poner nombres y matrículas y el enlace del chat de ideación
+- [x] Bitácora .docx: nombres puestos (sin matrículas); sin enlace de ideación, se enlaza la transcripción
