@@ -2,10 +2,10 @@
 
 ## Para retomar (actualizado el 6-dic-2026)
 - **Fase actual:** 5 aprobada el 6-dic (tag `fase-5`). Respaldos: tags `fase-2` a `fase-5`. Solo falta el ensayo y entregar.
-- **Para Classroom:** subir `classroom/Bitacora_...docx` (lleva los nombres; es local y no se publica). La de `docs/` es la pública, sin nombres.
-- **Dos repositorios:** `origin` (privado, Dilly18/Mundo-Interactivo, donde se trabaja) y la copia pública para el profesor (Dilly18/Mundo-Interactivo-entrega). Después de subir cambios a `main`, actualizar la copia con `bash tools/publicar_entrega.sh` (anonimiza el correo de los commits).
-- **Entregables:** `docs/resultados.md` (+ `docs/resultados/`), `docs/guion.md`, la bitácora .docx y `docs/conversaciones/`.
-- **Bitácora .docx:** se genera con `python tools/bitacora/generar.py` desde la plantilla y los insumos de `tools/bitacora/insumos/`. Fecha y enlace en `tools/bitacora/datos_equipo.json`; nombres en `datos_equipo.local.json` (git lo ignora). Correr sin argumentos (Classroom) y con `--publica` (docs/). Nunca reescribir los prompts originales: las versiones técnicas van marcadas como reescritura.
+- **Bitácora y guion (pedido del 6-dic):** no van en el repositorio. Están en `classroom/` (local, git lo ignora): `Bitacora_...docx` para entregar y `Guion_presentacion.docx` para exponer.
+- **Repositorios:** `origin` (privado) y la copia pública para el profesor; después de subir a `main`, correr `bash tools/publicar_entrega.sh`.
+- **Regenerar la bitácora:** `python tools/bitacora/generar.py`. Nunca reescribir los prompts originales: las versiones técnicas van marcadas como reescritura.
+- **Siguiente paso:** ensayo y entrega. Falta que el usuario confirme si usó el chat de claude.ai en la ideación (la bitácora dice que sí).
 - **Gemini:** solo capa gratuita (decisión del 2-dic). La demo arranca la corrida en el bloque 1 del guion.
 - **Siguiente paso:** ensayo y subir a Classroom `classroom/Bitacora_...docx`. El guion ya proyecta la corrida guardada (copia en Word: `classroom/Guion_presentacion.docx`) y no promete la validación a mano. Falta que el usuario confirme si usó el chat de claude.ai en la ideación (la bitácora dice que sí).
 - **Página:** `python -m backend.server` (ver README). Para probarla sin ventana se usó Chrome headless controlado por DevTools (un script temporal, no está en el repo).

@@ -9,12 +9,10 @@ Proyecto final de *Introducción a Datos* (Ing. en Datos e Inteligencia Artifici
 - **Fase 2 lista:** días completos con Gemini y 8 agentes; repetir una corrida sale de caché sin gastar cuota.
 - **Fase 3 lista:** rumor plantado, juez que clasifica y mide la deformación, grafo y tablas de propagación.
 - **Fase 4 lista:** página con el pueblo en pixel art, en vivo y para repetir corridas guardadas.
-- **Fase 5 en revisión:** experimento (¿importa quién oye primero el rumor?), resultados, guion y bitácora de prompts.
+- **Fase 5 lista:** experimento (¿importa quién oye primero el rumor?) y resultados.
 
 ## Resultados
 Ver [docs/resultados.md](docs/resultados.md). En corto: quién oye primero el rumor decide qué tan rápido corre (1 hora plantado en Tomás, 5 en Lupita) y cuánto cambia (deformación 5.5 plantado en Don Chuy contra 9.7 en Marisol). El techo del alcance lo pone el par que se aísla en la iglesia. Una corrida por condición: son indicios, no pruebas.
-
-Otros documentos: [guion de la presentación](docs/guion.md) y [bitácora de ingeniería de prompts](docs/Bitacora_Ingenieria_de_Prompts_Mundo_Interactivo.docx).
 
 ## Qué se mide (parte de datos)
 - Grafo de propagación del rumor (quién se lo contó a quién y en qué turno)
@@ -78,7 +76,7 @@ backend/    Simulación, agentes, llamadas al LLM
 frontend/   Página: mapa en pixel art, en vivo y replay (sin librerías externas)
 data/       town.json (editable) y registros de las corridas
 analysis/   Grafo, métricas y gráficas del experimento
-docs/       Bitácora de uso de IA y diseño
+docs/       Diseño y resultados
 tests/      Pruebas automáticas
 tasks/      Pendientes y lecciones aprendidas
 ```
@@ -87,16 +85,5 @@ tasks/      Pendientes y lecciones aprendidas
 Lugares y personajes viven en `data/town.json`. `credulidad`, `gusto_chisme` y `distorsion` van de 0 a 10.
 Después de editar, corre las pruebas: detectan ids mal escritos y relaciones faltantes.
 
-## Equipo y roles
-| Rol | Responsable |
-|---|---|
-| Cerebro de agentes (prompts, memoria, backend) | |
-| Visual (mapa, sprites, interfaz) | |
-| Datos (registro, grafo, métricas, gráficas) | |
-| Producción y bitácora (personajes, pruebas, presentación) | |
-
 ## Créditos
 Gráficos: [Tiny Town](https://kenney.nl/assets/tiny-town) y [Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon) de Kenney, licencia CC0 (dominio público). Las licencias están en `frontend/assets/`.
-
-## Bitácora de IA
-Todo uso de IA se registra en `docs/bitacora_ia.md`: qué se pidió, a qué herramienta, qué salió y qué corregimos nosotros.
