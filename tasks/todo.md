@@ -7,7 +7,7 @@
 - **Entregables:** `docs/resultados.md` (+ `docs/resultados/`), `docs/guion.md`, la bitácora .docx y `docs/conversaciones/`.
 - **Bitácora .docx:** se genera con `python tools/bitacora/generar.py` desde la plantilla y los insumos de `tools/bitacora/insumos/`. Fecha y enlace en `tools/bitacora/datos_equipo.json`; nombres en `datos_equipo.local.json` (git lo ignora). Correr sin argumentos (Classroom) y con `--publica` (docs/). Nunca reescribir los prompts originales: las versiones técnicas van marcadas como reescritura.
 - **Gemini:** solo capa gratuita (decisión del 2-dic). La demo arranca la corrida en el bloque 1 del guion.
-- **Siguiente paso:** ensayo, subir la bitácora a Classroom y, si hay tiempo, las 30 etiquetas (si no, quitar la validación a mano del guion, bloques 5, 6 y preguntas).
+- **Siguiente paso:** ensayo y subir a Classroom `classroom/Bitacora_...docx`. El guion ya proyecta la corrida guardada (copia en Word: `classroom/Guion_presentacion.docx`) y no promete la validación a mano. Falta que el usuario confirme si usó el chat de claude.ai en la ideación (la bitácora dice que sí).
 - **Página:** `python -m backend.server` (ver README). Para probarla sin ventana se usó Chrome headless controlado por DevTools (un script temporal, no está en el repo).
 - **Corrida de referencia con Gemini:** `data/runs/20261201-103205-gemini-s42` (guardada en git a propósito). Trae `events.jsonl`, las tablas del rumor y el grafo. Sirve para el replay de la Fase 4 sin gastar cuota.
 - **Cuota:** un día completo con 8 agentes y rumor gasta unas 165 llamadas y ~18 min con `LLM_RPM=10`. Repetirlo sale de `data/cache/` (local, no está en git).
