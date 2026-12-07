@@ -28,5 +28,5 @@ data/cache/
 data/filtro_local.json
 
 # Bitácora con los nombres del equipo, para Classroom (no se publica)
-tools/bitacora/datos_equipo.local.json
+tools/bitacora/
 classroom/

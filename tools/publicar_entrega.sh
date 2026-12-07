@@ -16,13 +16,21 @@ git clone -q --no-local --branch main "$ORIGEN" "$TRABAJO/copia"
 cd "$TRABAJO/copia"
 git fetch -q origin 'refs/tags/fase-*:refs/tags/fase-*'
 
-# Mismo historial y fechas, solo cambia el correo: el resultado es idéntico en cada corrida,
+# Además se quitan del historial la bitácora, su generador y el guion, y las conversaciones quedan
+# siempre en su versión recortada.
+# Mismo historial y fechas: el resultado es idéntico en cada corrida,
 # así que las actualizaciones posteriores se suben sin forzar.
 export ANONIMO
 FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --env-filter '
   case "$GIT_AUTHOR_EMAIL" in *@users.noreply.github.com) ;; *) export GIT_AUTHOR_EMAIL="$ANONIMO" ;; esac
   case "$GIT_COMMITTER_EMAIL" in *@users.noreply.github.com) ;; *) export GIT_COMMITTER_EMAIL="$ANONIMO" ;; esac
-' --tag-name-filter cat -- main --tags >/dev/null
+' --index-filter '
+  git rm -r -q --cached --ignore-unmatch docs/guion.md "docs/Bitacora_*.docx" tools/bitacora
+  for par in "75aab848dbc5b5a878974efad289ddfb3baf834b docs/conversaciones/2026-11-30_plan_fase1_personajes.md"              "2c134a0c2273ed057adafbf34ee733f76b880521 docs/conversaciones/2026-12-01_fases2a5.md"; do
+    set -- $par
+    if [ -n "$(git ls-files "$2")" ]; then git update-index --cacheinfo "100644,$1,$2"; fi
+  done
+' --prune-empty --tag-name-filter cat -- main --tags >/dev/null
 
 if ! gh repo view "$DESTINO" >/dev/null 2>&1; then
   gh repo create "$DESTINO" --public \
