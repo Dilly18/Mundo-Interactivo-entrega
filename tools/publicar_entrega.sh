@@ -33,14 +33,13 @@ if [ -z "$(git ls-remote "$URL" refs/heads/main)" ]; then
   git push -q "$URL" main:main
 else
   git fetch -q "$URL" main
-  # Ediciones hechas en la página de GitHub que aún no estén aquí: detenerse para no pisarlas.
-  base="$(git log FETCH_HEAD --format='%H %ce' | awk '$2!="noreply@github.com"{print $1; exit}')"
-  while read -r archivo; do
-    if [ -n "$archivo" ] && [ "$(git rev-parse -q --verify "main:$archivo" || true)" != "$(git rev-parse -q --verify "FETCH_HEAD:$archivo" || true)" ]; then
-      echo "La copia pública tiene un cambio hecho en GitHub que no está aquí: $archivo" >&2
-      exit 1
-    fi
-  done <<<"$(git -c core.quotepath=off diff --name-only "$base" FETCH_HEAD)"
+  # Una edición hecha en la página de GitHub que aún no esté aquí no se pisa. Para marcarla como traída,
+  # poner en el commit que la incorpora la línea: Integra-copia: <hash completo>
+  read -r punta correo <<<"$(git log -1 --format='%H %ce' FETCH_HEAD)"
+  if [ "$correo" = "noreply@github.com" ] && [ -z "$(git log main --grep="Integra-copia: $punta" --format=%h)" ]; then
+    echo "La copia pública tiene una edición hecha en GitHub que no está aquí: $punta" >&2
+    exit 1
+  fi
   if git merge-base --is-ancestor FETCH_HEAD main; then
     git push -q "$URL" main:main
   elif [ "$(git rev-parse 'main^{tree}')" != "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
