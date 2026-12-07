@@ -28,7 +28,7 @@ Lee `tasks/lessons.md` y `tasks/todo.md`. La sección "Para retomar" de `todo.md
 - Con Gemini (gasta cuota): `.\.venv\Scripts\python.exe -m backend.run --intercambios 1 --pensamientos`
 - Página (demo): `.\.venv\Scripts\python.exe -m backend.server`
 - Bitácora de prompts (.docx): `.\.venv\Scripts\python.exe tools/bitacora/generar.py` (sale en `classroom/`, que git ignora; nombres solo en `datos_equipo.local.json`). La bitácora y el guion no van en el repositorio.
-- Copia pública: `bash tools/publicar_entrega.sh`
+- Copia pública: `bash tools/publicar_entrega.sh` (si se detiene, hay una edición hecha en GitHub: traerla aquí primero)
 - Análisis del rumor: `.\.venv\Scripts\python.exe -m analysis.rumor [carpeta]`
 - Diseño y formato de datos: `docs/diseno.md`
 - Si `.env` dice que hay key, compruébalo sin mostrarla (solo nombre y largo del valor): a veces no se guardó.

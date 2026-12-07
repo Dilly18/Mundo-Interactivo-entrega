@@ -29,7 +29,27 @@ if ! gh repo view "$DESTINO" >/dev/null 2>&1; then
     --description "Mundo Interactivo: simulación de la propagación de rumores con agentes de IA (copia de entrega)" >/dev/null
 fi
 URL="https://github.com/${DESTINO}.git"
-git push -q "$URL" main:main
+if [ -z "$(git ls-remote "$URL" refs/heads/main)" ]; then
+  git push -q "$URL" main:main
+else
+  git fetch -q "$URL" main
+  # Ediciones hechas en la página de GitHub que aún no estén aquí: detenerse para no pisarlas.
+  base="$(git log FETCH_HEAD --format='%H %ce' | awk '$2!="noreply@github.com"{print $1; exit}')"
+  while read -r archivo; do
+    if [ -n "$archivo" ] && [ "$(git rev-parse -q --verify "main:$archivo" || true)" != "$(git rev-parse -q --verify "FETCH_HEAD:$archivo" || true)" ]; then
+      echo "La copia pública tiene un cambio hecho en GitHub que no está aquí: $archivo" >&2
+      exit 1
+    fi
+  done <<<"$(git -c core.quotepath=off diff --name-only "$base" FETCH_HEAD)"
+  if git merge-base --is-ancestor FETCH_HEAD main; then
+    git push -q "$URL" main:main
+  elif [ "$(git rev-parse 'main^{tree}')" != "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+    # La copia tiene historial propio: se agrega encima el contenido actual, sin forzar.
+    nuevo="$(GIT_AUTHOR_EMAIL="$ANONIMO" GIT_COMMITTER_EMAIL="$ANONIMO" \
+      git commit-tree 'main^{tree}' -p FETCH_HEAD -m "$(git log -1 --format=%B main)")"
+    git push -q "$URL" "$nuevo:refs/heads/main"
+  fi
+fi
 
 # Etiquetas: filter-branch ya las movió al commit reescrito; se recrean firmadas con el correo
 # anónimo. Una etiqueta que ya existe en la copia no se toca (son respaldos fijos).
